@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Rajshree - Royal Ethnic & Bridal Wear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Firebase App, Cloud Firestore & Authentication Compat SDKs -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+  <style>
+    :root {
+      --primary: #6b0f1a;
+      --primary-dark: #47080f;
+      --gold: #c5a059;
+      --gold-light: #f3e5ab;
+      --bg: #faf7f2;
+      --card-bg: #ffffff;
+      --text: #2c2c2c;
+      --text-muted: #666666;
+      --border: #ede4d8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: var(--bg); color: var(--text); line-height: 1.6; }
+
+    .top-bar { background: var(--primary-dark); color: var(--gold-light); font-size: 0.8rem; text-align: center; padding: 7px 15px; letter-spacing: 1.2px; font-weight: 500; }
+
+    header { background: var(--card-bg); box-shadow: 0 4px 15px rgba(0,0,0,0.06); position: sticky; top: 0; z-index: 100; }
+    .nav-container { max-width: 1200px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; flex-wrap: wrap; gap: 10px; }
+
+    .brand-logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; }
+    .logo-icon { width: 42px; height: 42px; }
+    .brand-text h1 { font-family: 'Cinzel', serif; font-size: 1.6rem; color: var(--primary); letter-spacing: 2px; line-height: 1; font-weight: 700; }
+    .brand-text p { font-size: 0.68rem; color: var(--gold); letter-spacing: 1.5px; font-weight: 600; text-transform: uppercase; }
+
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav-btn { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; cursor: pointer; transition: 0.2s; display: flex; align-items: center; gap: 6px; text-decoration: none; }
+    .nav-btn:hover { background: var(--primary); color: var(--gold-light); }
+    .nav-btn.wa-help { border-color: #25d366; color: #15803d; background: #f0fdf4; }
+    .nav-btn.wa-help:hover { background: #25d366; color: #ffffff; }
+    .nav-btn.admin-active { background: #1e272e; border-color: #1e272e; color: #f3e5ab; }
+    .nav-btn.cart { background: var(--primary); color: var(--gold-light); position: relative; }
+    .badge { background: #e74c3c; color: white; border-radius: 50%; padding: 2px 7px; font-size: 0.7rem; font-weight: bold; }
+
+    .hero { background: linear-gradient(rgba(107, 15, 26, 0.88), rgba(71, 8, 15, 0.92)), url('https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=1600&auto=format&fit=crop') center/cover; color: #fff; text-align: center; padding: 50px 20px; }
+    .hero h2 { font-family: 'Cinzel', serif; font-size: 2.1rem; color: var(--gold-light); margin-bottom: 8px; }
+    .hero p { font-size: 0.95rem; max-width: 650px; margin: auto; opacity: 0.95; }
+
+    .filter-section { text-align: center; margin: 25px 15px 10px; }
+    .filter-btn { background: transparent; border: 1.5px solid var(--primary); color: var(--primary); padding: 7px 16px; margin: 4px; border-radius: 25px; cursor: pointer; font-weight: 600; font-size: 0.82rem; transition: 0.2s; }
+    .filter-btn.active, .filter-btn:hover { background: var(--primary); color: var(--gold-light); }
+
+    .section-wa-bar { max-width: 1200px; margin: 14px auto 0; padding: 0 15px; display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; }
+    .section-wa-btn { display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 22px; background: #f0fdf4; border: 1.5px solid #25d366; color: #14532d; font-size: 0.8rem; font-weight: 600; text-decoration: none; transition: 0.2s; }
+    .section-wa-btn:hover { background: #25d366; color: #ffffff; }
+
+    .container { max-width: 1200px; margin: auto; padding: 20px 15px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 25px; }
+
+    .card { background: var(--card-bg); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.04); display: flex; flex-direction: column; border: 1px solid var(--border); transition: transform 0.2s; position: relative; }
+    .card:hover { transform: translateY(-4px); }
+    .card-img-wrap { position: relative; cursor: pointer; overflow: hidden; background: #f0f0f0; }
+    .card-img-wrap img { width: 100%; height: 350px; object-fit: cover; display: block; transition: transform 0.3s ease; }
+    .card-img-wrap:hover img { transform: scale(1.03); }
+    .photo-count-pill { position: absolute; bottom: 10px; right: 10px; background: rgba(0,0,0,0.72); color: #fff; font-size: 0.72rem; font-weight: 600; padding: 3px 8px; border-radius: 12px; }
+
+    .discount-tag { position: absolute; top: 12px; left: 12px; background: #e74c3c; color: white; padding: 3px 8px; border-radius: 4px; font-size: 0.75rem; font-weight: bold; letter-spacing: 0.5px; z-index: 2; box-shadow: 0 2px 6px rgba(0,0,0,0.2); }
+    .admin-card-actions { display: none; position: absolute; top: 12px; right: 12px; z-index: 3; gap: 6px; }
+    body.admin-mode .admin-card-actions { display: flex; }
+    .mini-admin-btn { border: none; border-radius: 5px; padding: 5px 8px; font-size: 0.72rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+    .mini-edit { background: #f39c12; color: #fff; }
+    .mini-del { background: #c0392b; color: #fff; }
+
+    .card-body { padding: 16px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .category-badge { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); font-weight: 700; }
+    .card-title { font-size: 0.98rem; font-weight: 600; margin: 4px 0 6px; color: #222; min-height: 48px; cursor: pointer; }
+    .card-title:hover { color: var(--primary); }
+
+    .price-box { display: flex; align-items: baseline; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .card-price { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+    .original-price { font-size: 0.9rem; color: #888; text-decoration: line-through; }
+    .discount-percent { font-size: 0.8rem; color: #27ae60; font-weight: 700; }
+
+    .size-select { width: 100%; padding: 8px; border: 1px solid #ddd; border-radius: 6px; font-size: 0.85rem; outline: none; margin-bottom: 10px; background: #fafafa; }
+    .card-btn-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; }
+    .add-cart-btn { background: var(--primary); color: var(--gold-light); border: none; padding: 10px; border-radius: 6px; font-weight: 600; cursor: pointer; width: 100%; transition: 0.2s; letter-spacing: 0.5px; font-size: 0.86rem; }
+    .add-cart-btn:hover { background: var(--primary-dark); }
+    .view-photo-btn { background: #fdf6ec; color: var(--primary); border: 1px solid var(--gold); padding: 10px 12px; border-radius: 6px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .view-photo-btn:hover { background: var(--gold-light); }
+
+    .product-detail-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 22px; align-items: start; }
+    .main-photo-stage { background: #141414; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; min-height: 360px; max-height: 520px; }
+    .main-photo-stage img { width: 100%; max-height: 520px; object-fit: contain; display: block; }
+    .thumb-strip { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .thumb-item { width: 64px; height: 78px; object-fit: cover; border-radius: 6px; border: 2px solid transparent; cursor: pointer; opacity: 0.72; transition: 0.2s; }
+    .thumb-item.active, .thumb-item:hover { border-color: var(--primary); opacity: 1; transform: translateY(-2px); }
+
+    .multi-preview-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .preview-thumb-box { position: relative; width: 72px; height: 90px; border-radius: 6px; overflow: hidden; border: 1px solid #ccc; }
+    .preview-thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+    .remove-thumb-btn { position: absolute; top: 2px; right: 2px; background: rgba(192,57,43,0.9); color: #fff; border: none; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; line-height: 1; cursor: pointer; font-weight: bold; }
+
+    .cust-order-card { background: #fffdfa; border: 1px solid #e2d5c1; border-radius: 10px; padding: 14px; margin-bottom: 12px; text-align: left; }
+    .cust-order-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; border-bottom: 1px dashed #e2d5c1; padding-bottom: 8px; margin-bottom: 8px; }
+    .cust-order-id { background: var(--primary); color: var(--gold-light); padding: 2px 9px; border-radius: 5px; font-size: 0.78rem; font-weight: 700; }
+    .cust-order-loc { font-size: 0.8rem; color: #145a32; background: #e8f8f5; padding: 6px 10px; border-radius: 6px; margin: 8px 0; }
+    .track-mini-btn { background: #27ae60; color: #fff; border: none; padding: 7px 12px; border-radius: 6px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .track-mini-btn:hover { background: #219150; }
+
+    .drawer { position: fixed; top: 0; right: -460px; width: 100%; max-width: 440px; height: 100%; background: white; box-shadow: -4px 0 20px rgba(0,0,0,0.15); transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1); z-index: 1000; display: flex; flex-direction: column; }
+    .drawer.open { right: 0; }
+    .drawer-header { padding: 16px 20px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; background: var(--bg); }
+    .drawer-header h3 { font-family: 'Cinzel', serif; color: var(--primary); font-size: 1.2rem; }
+    .close-drawer { background: none; border: none; font-size: 1.8rem; cursor: pointer; color: #888; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 20px; }
+
+    .cart-item { display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px dashed #e0e0e0; align-items: center; }
+    .cart-item img { width: 65px; height: 80px; object-fit: cover; border-radius: 6px; }
+    .cart-item-info { flex: 1; }
+    .cart-item-info h4 { font-size: 0.88rem; margin-bottom: 4px; }
+    .cart-item-info p { font-size: 0.78rem; color: var(--text-muted); }
+    .cart-item-price { font-weight: 700; color: var(--primary); font-size: 0.95rem; }
+    .remove-btn { background: none; border: none; color: #e74c3c; cursor: pointer; font-size: 0.8rem; font-weight: 600; }
+
+    .drawer-footer { padding: 20px; border-top: 1px solid var(--border); background: var(--bg); }
+    .total-row { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 15px; color: var(--primary); }
+    .checkout-btn { background: #27ae60; color: white; border: none; width: 100%; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; font-size: 1rem; }
+    .checkout-btn:hover { background: #219150; }
+
+    .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.65); z-index: 2000; align-items: center; justify-content: center; padding: 15px; backdrop-filter: blur(3px); }
+    .modal-overlay.active { display: flex; }
+    .modal-box { background: white; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto; border-radius: 12px; padding: 25px; position: relative; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+    .modal-box.wide { max-width: 840px; }
+    .modal-close { position: absolute; right: 18px; top: 15px; font-size: 1.6rem; background: none; border: none; cursor: pointer; color: #888; z-index: 5; }
+
+    .form-group { margin-bottom: 14px; text-align: left; }
+    .form-group label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: #333; }
+    .form-group input, .form-group textarea, .form-group select { width: 100%; padding: 10px; border: 1px solid #ced6e0; border-radius: 6px; font-size: 0.9rem; outline: none; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .form-row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+    .primary-btn { background: var(--primary); color: var(--gold-light); border: none; width: 100%; padding: 12px; border-radius: 6px; font-weight: 600; font-size: 0.95rem; cursor: pointer; transition: 0.2s; }
+    .primary-btn:hover { background: var(--primary-dark); }
+    .primary-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .secondary-btn { background: #ecf0f1; color: #2c3e50; border: 1px solid #bdc3c7; padding: 9px 14px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+    .link-btn { background: none; border: none; color: var(--primary); font-weight: 600; font-size: 0.8rem; cursor: pointer; text-decoration: underline; }
+
+    .upi-box { background: #fbfbfb; border: 2px dashed #27ae60; padding: 18px; border-radius: 10px; text-align: center; margin: 15px 0; }
+    .qr-container { display: flex; justify-content: center; margin: 10px 0; }
+    .qr-container img { width: 200px; height: 200px; border: 2px solid #ddd; border-radius: 8px; background: white; padding: 6px; box-shadow: 0 4px 10px rgba(0,0,0,0.08); object-fit: contain; }
+
+    .upi-apps-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin: 12px 0; }
+    .upi-app-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px 6px; border-radius: 8px; text-decoration: none; font-size: 0.78rem; font-weight: 700; color: white; transition: 0.2s; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; border: none; }
+    .upi-app-btn.gpay { background: #1a73e8; }
+    .upi-app-btn.phonepe { background: #5f259f; }
+    .upi-app-btn.paytm { background: #002e6e; }
+    .upi-app-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+    .upi-copy-wrap { display: flex; gap: 8px; align-items: center; justify-content: center; margin: 10px 0 14px; background: #eef2f5; padding: 8px 12px; border-radius: 6px; border: 1px solid #dcdcdc; }
+    .upi-copy-wrap span { font-weight: 700; color: #1e90ff; font-size: 0.92rem; letter-spacing: 0.5px; }
+    .copy-btn { background: #27ae60; color: white; border: none; padding: 6px 12px; font-size: 0.8rem; border-radius: 4px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .copy-btn:hover { background: #219150; }
+
+    .payment-instructions { background: #fff8e1; border-left: 4px solid #f39c12; padding: 10px; border-radius: 4px; font-size: 0.78rem; text-align: left; color: #7f6000; margin: 12px 0; }
+
+    .cloud-badge { display: inline-flex; align-items: center; gap: 6px; font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 20px; background: #e8f8f5; color: #1e8449; border: 1px solid #a9dfbf; }
+    .cloud-badge.offline { background: #fef9e7; color: #9a7d0a; border-color: #f9e79f; }
+
+    .admin-tabs { display: flex; gap: 8px; border-bottom: 2px solid var(--border); padding-bottom: 10px; margin-bottom: 18px; flex-wrap: wrap; }
+    .admin-tab-btn { padding: 8px 14px; border-radius: 6px; border: 1px solid var(--primary); background: transparent; color: var(--primary); font-weight: 600; font-size: 0.82rem; cursor: pointer; }
+    .admin-tab-btn.active { background: var(--primary); color: var(--gold-light); }
+    .admin-panel { display: none; }
+    .admin-panel.active { display: block; }
+    .admin-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; text-align: center; }
+    .stat-card strong { display: block; font-size: 1.3rem; color: var(--primary); }
+    .stat-card span { font-size: 0.75rem; color: var(--text-muted); }
+
+    .toggle-switch-row { display: flex; justify-content: space-between; align-items: center; background: #f9f9f9; border: 1px solid #e2e2e2; padding: 12px 14px; border-radius: 8px; margin-bottom: 12px; }
+    .toggle-switch-row strong { display: block; font-size: 0.9rem; color: #222; }
+    .toggle-switch-row small { color: #666; font-size: 0.76rem; }
+
+    .admin-prod-list { max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
+    .admin-prod-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 12px; border-bottom: 1px solid #eee; font-size: 0.82rem; }
+    .admin-prod-item img { width: 42px; height: 52px; object-fit: cover; border-radius: 4px; }
+    .admin-prod-meta { flex: 1; }
+    .admin-prod-meta strong { display: block; color: #222; }
+    .admin-prod-meta span { color: #27ae60; font-weight: 600; }
+
+    .order-admin-card { background: #fffdfa; border: 1px solid #e2d5c1; border-radius: 10px; padding: 14px; margin-bottom: 14px; }
+    .order-admin-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; border-bottom: 1px dashed #e2d5c1; padding-bottom: 8px; margin-bottom: 10px; }
+    .order-tid-badge { background: var(--primary); color: var(--gold-light); padding: 3px 10px; border-radius: 5px; font-weight: 700; font-size: 0.8rem; }
+    .order-cust-details { font-size: 0.82rem; color: #333; line-height: 1.5; margin-bottom: 10px; }
+    .order-cust-details p { margin-bottom: 3px; }
+    .order-tracking-editor { background: #f4f1ea; padding: 10px; border-radius: 8px; display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; align-items: end; }
+    .order-tracking-editor label { display: block; font-size: 0.72rem; font-weight: 700; color: #444; margin-bottom: 3px; }
+    .order-tracking-editor input, .order-tracking-editor select { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-size: 0.82rem; background: #fff; }
+    .save-track-btn { background: #27ae60; color: #fff; border: none; padding: 9px 12px; border-radius: 6px; font-weight: 700; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+    .save-track-btn:hover { background: #219150; }
+
+    .success-modal-box { text-align: center; padding: 35px 25px; border-radius: 16px; border: 2px solid var(--gold); background: #ffffff; animation: popUpBounce 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    @keyframes popUpBounce { 0% { transform: scale(0.7); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+    .success-icon-wrap { width: 80px; height: 80px; margin: 0 auto 15px; background: #e8f8f5; border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px solid #27ae60; }
+    .success-icon-wrap svg { width: 45px; height: 45px; fill: #27ae60; }
+    .order-receipt-card { background: var(--bg); border: 1px dashed var(--gold); border-radius: 8px; padding: 15px; margin: 20px 0; text-align: left; }
+    .receipt-row { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 6px; }
+
+    .track-status-box { background: #faf8f5; border: 1px solid var(--border); border-radius: 8px; padding: 15px; margin-top: 20px; display: none; }
+    .live-location-banner { background: #e8f8f5; border-left: 4px solid #27ae60; padding: 10px 12px; border-radius: 6px; margin: 10px 0; font-size: 0.84rem; color: #145a32; }
+    .timeline { position: relative; padding-left: 25px; margin-top: 15px; }
+    .timeline-step { position: relative; margin-bottom: 18px; font-size: 0.85rem; }
+    .timeline-step::before { content: ''; position: absolute; left: -25px; top: 3px; width: 12px; height: 12px; border-radius: 50%; background: #ccc; border: 2px solid #fff; }
+    .timeline-step.completed::before { background: #27ae60; }
+    .timeline-step.active::before { background: var(--gold); }
+    .timeline-step h5 { font-size: 0.9rem; margin-bottom: 2px; }
+
+    .policies { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 40px 20px; margin-top: 40px; }
+    .policies-grid { max-width: 1100px; margin: auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+    .footer-col h4 { font-family: 'Cinzel', serif; color: var(--gold); margin-bottom: 15px; font-size: 1.1rem; }
+    .footer-col p { color: #aaa; margin-bottom: 8px; font-size: 0.85rem; }
+    .footer-col a { color: #aaa; text-decoration: none; transition: 0.2s; }
+    .footer-col a:hover { color: var(--gold); }
+
+    .floating-wa { position: fixed; bottom: 25px; right: 25px; background: #25d366; color: white; width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 15px rgba(0,0,0,0.25); z-index: 999; text-decoration: none; }
+    .floating-wa svg { width: 30px; height: 30px; fill: white; }
+
+    @media (max-width: 760px) {
+      .product-detail-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .order-tracking-editor { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .form-row-2, .form-row-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar" id="topBarText">
+    ✨ SPECIAL BRIDAL CLEARANCE SALE | UP TO 80% OFF | FAST 3-5 DAYS DISPATCH ✨
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand-logo">
+        <svg class="logo-icon" viewBox="0 0 100 100">
+          <circle cx="50" cy="50" r="46" fill="none" stroke="#6b0f1a" stroke-width="2.5" />
+          <circle cx="50" cy="50" r="41" fill="none" stroke="#c5a059" stroke-width="1" stroke-dasharray="3,3" />
+          <path d="M50,16 L54,26 L65,26 L56,33 L60,44 L50,37 L40,44 L44,33 L35,26 L46,26 Z" fill="#c5a059" />
+          <text x="50" y="74" font-family="'Cinzel', serif" font-size="34" font-weight="700" fill="#6b0f1a" text-anchor="middle">R</text>
+        </svg>
+        <div class="brand-text">
+          <h1>RAJSHREE</h1>
+          <p>Royal Touch for Special Moments</p>
+        </div>
+      </a>
+
+      <div class="nav-actions">
+        <a class="nav-btn wa-help" id="headerWaHelpBtn" href="https://wa.me/917357443294?text=Hi" target="_blank" title="Help / Contact on WhatsApp">💬 Help / WhatsApp</a>
+        <button class="nav-btn" id="adminHeaderBtn" onclick="handleAdminButtonClick()">🔐 Admin</button>
+        <button class="nav-btn" id="myOrdersNavBtn" onclick="openMyOrdersModal()">🛍️ My Orders (<span id="myOrdersCount">0</span>)</button>
+        <button class="nav-btn" onclick="openTrackModal()">📦 Track Order</button>
+        <button class="nav-btn" id="userAuthBtn" onclick="openAuthModal()">👤 Login / Signup</button>
+        <button class="nav-btn" id="userLogoutBtn" style="display:none; border-color:#c0392b; color:#c0392b;" onclick="logoutCustomer()">🚪 Logout</button>
+        <button class="nav-btn cart" onclick="toggleDrawer()">
+          🛒 Cart <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2 id="heroTitleText">Elegance Woven for Celebrations</h2>
+    <p id="heroSubtitleText">Exclusive Heavy Bridal & Heritage Lehengas, Designer Sarees & Festive Kurtis at Clearance Prices.</p>
+  </section>
+
+  <div class="filter-section">
+    <button class="filter-btn active" onclick="filterItems('all', this)">Sabhi Designs</button>
+    <button class="filter-btn" onclick="filterItems('lehenga', this)">Bridal Lehenga (Special Offer)</button>
+    <button class="filter-btn" onclick="filterItems('saree', this)">Designer Saree</button>
+    <button class="filter-btn" onclick="filterItems('kurti', this)">Festive Kurti</button>
+    <button class="filter-btn" onclick="filterItems('western', this)">Western Wear</button>
+  </div>
+
+  <!-- Separate Section WhatsApp Help Buttons (Bridal, Kurti, Saari) -->
+  <div class="section-wa-bar" aria-label="Section WhatsApp Help">
+    <a class="section-wa-btn" id="bridalWaBtn" href="https://wa.me/917357443294?text=Hi" target="_blank" title="Bridal Section WhatsApp Help">💬 Bridal WhatsApp</a>
+    <a class="section-wa-btn" id="kurtiWaBtn" href="https://wa.me/917357443294?text=Hi" target="_blank" title="Kurti Section WhatsApp Help">💬 Kurti WhatsApp</a>
+    <a class="section-wa-btn" id="saariWaBtn" href="https://wa.me/917357443294?text=Hi" target="_blank" title="Saari Section WhatsApp Help">💬 Saari WhatsApp</a>
+  </div>
+
+  <div class="container">
+    <div class="grid" id="productGrid"></div>
+  </div>
+
+  <section class="policies">
+    <div class="policies-grid">
+      <div class="policy-box">
+        <h4>⚡ Fast 3-5 Days Delivery</h4>
+        <p>Aapka order securely packed hokar 3 se 5 working dino me deliver kiya jata hai.</p>
+      </div>
+      <div class="policy-box">
+        <h4>🔄 7-Day Easy Exchange</h4>
+        <p>Fitting ya size mismatch hone par 7 din ke andar turant exchange suvidha.</p>
+      </div>
+      <div class="policy-box">
+        <h4>✨ 100% Quality Assured</h4>
+        <p>Heavy zardozi, handwoven silk, premium stitching aur authentic finish.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>RAJSHREE</h4>
+        <p>Exclusive ethnic fashion brand designed for grand Indian weddings & festive grace.</p>
+        <p style="color: var(--gold); font-size: 0.8rem; margin-top: 10px;">© 2026 Rajshree. All Rights Reserved.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Store Address</h4>
+        <p>4-A Roopnagar, Bangalore</p>
+        <p>Karnataka - PIN Code: 560001</p>
+      </div>
+      <div class="footer-col">
+        <h4>Customer Support</h4>
+        <p>WhatsApp / Call: <a id="footerPhoneLink" href="tel:+917357443294"><span id="footerPhoneDisplay">+91 7357443294</span></a></p>
+        <p>Email: <a href="mailto:Rajshreetextile@gmail.com">Rajshreetextile@gmail.com</a></p>
+        <p>UPI ID: <span id="footerUpiDisplay">9680844919@jio</span></p>
+        <p>Support Hours: 10:00 AM - 8:00 PM</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Floating Chat Action -->
+  <a id="floatingWaLink" href="https://wa.me/917357443294?text=Hi" class="floating-wa" target="_blank" title="WhatsApp Chat">
+    <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.711 2.598 2.664-.699c.971.53 1.77.814 2.796.814 3.182 0 5.768-2.586 5.768-5.766 0-3.18-2.586-5.766-5.768-5.766zm9.969 5.766c0 5.503-4.467 9.969-9.969 9.969-1.748 0-3.385-.45-4.818-1.236l-5.213 1.369 1.396-5.086c-.896-1.49-1.396-3.23-1.396-5.016 0-5.502 4.467-9.969 9.969-9.969 5.502 0 9.969 4.467 9.969 9.969z"/></svg>
+  </a>
+
+  <!-- Product Full Photo & Details Modal -->
+  <div class="modal-overlay" id="productDetailModal">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeProductDetailModal()">&times;</button>
+      <div class="product-detail-grid" id="productDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- Customer My Orders Modal -->
+  <div class="modal-overlay" id="myOrdersModal">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeMyOrdersModal()">&times;</button>
+      <h3 style="font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 6px;">Mere Orders & Tracking</h3>
+      <p id="myOrdersSubtitle" style="font-size: 0.84rem; color: #666; margin-bottom: 16px;">Apne mobile number se kiye gaye orders dekhein aur track karein.</p>
+      <div id="myOrdersListContainer"></div>
+    </div>
+  </div>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h3>Aapka Shopping Bag</h3>
+      <button class="close-drawer" onclick="toggleDrawer()">&times;</button>
+    </div>
+    <div class="drawer-body" id="cartItemsContainer">
+      <p style="text-align: center; color: #888; margin-top: 40px;">Aapka Cart abhi khali hai.</p>
+    </div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total Payable:</span>
+        <span id="cartTotalPrice">₹0</span>
+      </div>
+      <button class="checkout-btn" onclick="proceedToCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Secure Admin Login Modal -->
+  <div class="modal-overlay" id="adminLoginModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAdminLoginModal()">&times;</button>
+      <h3 style="font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 6px;">Secure Admin Login</h3>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 18px;">Firebase Authentication se registered Admin Email aur Password dalein.</p>
+      <div class="form-group">
+        <label>Admin Email *</label>
+        <input type="email" id="adminEmailInput" placeholder="admin@rajshree.com" autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label>Admin Password *</label>
+        <input type="password" id="adminPasswordInput" placeholder="Strong Password" autocomplete="current-password">
+      </div>
+      <p id="adminLockStatus" style="font-size: 0.78rem; color: #c0392b; margin-bottom: 10px; min-height: 18px;"></p>
+      <button class="primary-btn" id="adminLoginSubmitBtn" onclick="verifyAdminLogin()">Sign In to Admin Dashboard</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Modal -->
+  <div class="modal-overlay" id="adminDashboardModal">
+    <div class="modal-box wide">
+      <button class="modal-close" onclick="closeAdminDashboardModal()">&times;</button>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-right: 28px; margin-bottom: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+          <h3 style="font-family: 'Cinzel', serif; color: var(--primary);">Rajshree Admin Dashboard</h3>
+          <span class="cloud-badge offline" id="cloudStatusBadge">🟡 Local Mode</span>
+        </div>
+        <button class="secondary-btn" onclick="logoutAdmin()">🚪 Logout Admin</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <strong id="statTotalProducts">0</strong>
+          <span>Total Products</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statTotalOrders">0</strong>
+          <span>Customer Orders</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statAvgDiscount">0%</strong>
+          <span>Avg. Discount</span>
+        </div>
+        <div class="stat-card">
+          <strong id="statPaymentModes">UPI + COD</strong>
+          <span>Active Payments</span>
+        </div>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab-btn active" onclick="switchAdminTab('tabOrdersTracking', this)">📦 Orders & Location (<span id="tabOrderCount">0</span>)</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabAddEdit', this)">➕ Add / Edit Product</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabManageProducts', this)">🛍️ All Products (<span id="tabProdCount">0</span>)</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabPayments', this)">💳 Payment Control</button>
+        <button class="admin-tab-btn" onclick="switchAdminTab('tabStoreSettings', this)">📞 Contact & Banner</button>
+      </div>
+
+      <!-- Tab 0: Orders & Customer Location Tracking -->
+      <div class="admin-panel active" id="tabOrdersTracking">
+        <div class="form-group">
+          <input type="text" id="adminOrderSearch" placeholder="Tracking ID, Customer Name, Mobile ya Location se search karein..." oninput="renderAdminOrdersList()">
+        </div>
+        <div id="adminOrdersListContainer">
+          <p style="text-align: center; color: #888; padding: 20px;">Orders load ho rahe hain...</p>
+        </div>
+      </div>
+
+      <!-- Tab 1: Add / Edit Product -->
+      <div class="admin-panel" id="tabAddEdit">
+        <h4 id="prodFormHeading" style="margin-bottom: 12px; color: var(--primary);">Naya Product Add Karein</h4>
+        <input type="hidden" id="editProdId">
+
+        <div class="form-group">
+          <label>Product Name & Colour *</label>
+          <input type="text" id="prodNameInput" placeholder="Ex: Banarasi Silk Saree - Rani Pink">
+        </div>
+
+        <div class="form-group">
+          <label>Image Path / URL (Jaise: Bridal lehanga/Bridal1.jpg, Saari1.jpg ya Kurti1.jpg — Comma se alag karke multiple bhi likh sakte hain) *</label>
+          <input type="text" id="prodImageInput" placeholder="Ex: Bridal lehanga/Bridal1.jpg" oninput="syncManualUrlsToGallery()" onchange="syncManualUrlsToGallery()">
+        </div>
+
+        <div class="form-group">
+          <label>Ya Device Se Chhoti Photo Upload Karein (Optional — Folder/File name zyada safe hai)</label>
+          <input type="file" id="prodMultiFilesInput" accept="image/*" multiple onchange="handleMultiProductFilesUpload(this)" style="padding: 6px; margin-bottom: 8px; background: #fff;">
+          <small id="multiPhotoUploadStatus" style="display:block; color:#666; font-size:0.76rem; margin-bottom:6px;"></small>
+          <div class="multi-preview-grid" id="prodUploadedImagesPreview"></div>
+        </div>
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="prodCategoryInput">
+              <option value="lehenga">Bridal Lehenga</option>
+              <option value="saree">Designer Saree</option>
+              <option value="kurti">Festive Kurti</option>
+              <option value="western">Western Wear</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Colour / Badge Tag</label>
+            <input type="text" id="prodBadgeInput" placeholder="Ex: Rani Pink • Designer Saree">
+          </div>
+        </div>
+
+        <div class="form-row-3">
+          <div class="form-group">
+            <label>Original MRP Price (₹) *</label>
+            <input type="number" id="prodOriginalPriceInput" placeholder="5000" oninput="autoCalcDiscountFromPrices()">
+          </div>
+          <div class="form-group">
+            <label>Selling / Offer Price (₹) *</label>
+            <input type="number" id="prodPriceInput" placeholder="1500" oninput="autoCalcDiscountFromPrices()">
+          </div>
+          <div class="form-group">
+            <label>Discount (%)</label>
+            <input type="number" id="prodDiscountInput" placeholder="70" min="0" max="99" oninput="autoCalcPriceFromDiscount()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Sizes (Comma se alag karein) *</label>
+          <input type="text" id="prodSizesInput" value="Free Size, S (Bust 34), M (Bust 36), L (Bust 38), XL (Bust 40)">
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="primary-btn" style="flex: 1;" onclick="saveProductFromAdmin()" id="saveProdBtn">Save & Sync Product</button>
+          <button type="button" class="secondary-btn" onclick="resetProductForm()">Clear / New</button>
+        </div>
+      </div>
+
+      <!-- Tab 2: Manage All Products -->
+      <div class="admin-panel" id="tabManageProducts">
+        <div class="form-group">
+          <input type="text" id="adminProdSearch" placeholder="Product naam, colour, image path ya ID se search karein..." oninput="renderAdminProductList()">
+        </div>
+        <div class="admin-prod-list" id="adminProductListContainer"></div>
+      </div>
+
+      <!-- Tab 3: Payment Control + QR Photo Upload -->
+      <div class="admin-panel" id="tabPayments">
+        <div class="toggle-switch-row">
+          <div>
+            <strong>Online UPI Payment (QR / Apps)</strong>
+            <small>Customers ko UPI QR aur payment apps dikhayein</small>
+          </div>
+          <input type="checkbox" id="toggleUpiEnabled" style="width: 20px; height: 20px; cursor: pointer;">
+        </div>
+
+        <div class="toggle-switch-row">
+          <div>
+            <strong>Cash on Delivery (COD)</strong>
+            <small>Customers ko COD option allow karein</small>
+          </div>
+          <input type="checkbox" id="toggleCodEnabled" style="width: 20px; height: 20px; cursor: pointer;">
+        </div>
+
+        <div class="form-group">
+          <label>Merchant UPI ID *</label>
+          <input type="text" id="adminUpiIdInput" placeholder="9680844919@jio">
+        </div>
+
+        <div class="form-group">
+          <label>QR Code Photo Upload (Phone / Computer se — Default naam: payment_qr.jpg) *</label>
+          <input type="file" id="adminQrFileInput" accept="image/*" onchange="handleQrCodeFileUpload(this)" style="padding: 6px; margin-bottom: 8px; background: #fff;">
+          <small id="qrUploadStatus" style="display:block; color:#666; font-size:0.76rem; margin-bottom:6px;"></small>
+          <input type="text" id="adminQrImageInput" placeholder="payment_qr.jpg ya uploaded QR URL" oninput="updateQrAdminPreview()">
+          <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px;">
+            <img id="adminQrPreviewImg" src="payment_qr.jpg" alt="QR Preview" style="width: 86px; height: 86px; object-fit: contain; border: 1px solid #ccc; border-radius: 6px; background: #fff; padding: 4px;">
+            <span style="font-size: 0.78rem; color: #555;">Current QR Code Preview</span>
+          </div>
+        </div>
+
+        <button type="button" class="primary-btn" id="savePaymentBtn" onclick="savePaymentSettings()">Save & Sync Payment Settings</button>
+      </div>
+
+      <!-- Tab 4: Contact & Banner -->
+      <div class="admin-panel" id="tabStoreSettings">
+        <div class="form-group">
+          <label>WhatsApp / Contact Number (Help & Chat Box) *</label>
+          <input type="text" id="adminContactPhoneInput" placeholder="7357443294">
+        </div>
+
+        <div class="form-group">
+          <label>WhatsApp Pre-filled Message</label>
+          <input type="text" id="adminWaMessageInput" placeholder="Hi">
+        </div>
+
+        <div class="form-group">
+          <label>Top Announcement Bar Text</label>
+          <input type="text" id="adminTopBarInput">
+        </div>
+
+        <div class="form-group">
+          <label>Hero Main Heading</label>
+          <input type="text" id="adminHeroTitleInput">
+        </div>
+
+        <div class="form-group">
+          <label>Hero Subheading</label>
+          <textarea id="adminHeroSubInput" rows="2"></textarea>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" class="primary-btn" style="flex: 1;" id="saveStoreBtn" onclick="saveStoreSettings()">Save & Sync Store Settings</button>
+          <button type="button" class="secondary-btn" style="color: #c0392b;" onclick="resetAllStoreData()">Reset All to Default</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Customer Auth Modal -->
+  <div class="modal-overlay" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <h3 style="font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 6px;">Customer Login / Signup</h3>
+      <p style="font-size: 0.85rem; color: #666; margin-bottom: 20px;">Apne mobile number se login karein taaki orders aur tracking save rahein.</p>
+
+      <div id="authStep1">
+        <div class="form-group">
+          <label>Pura Naam *</label>
+          <input type="text" id="authName" placeholder="Aapka Naam">
+        </div>
+        <div class="form-group">
+          <label>10-Digit Mobile Number *</label>
+          <input type="tel" id="authPhone" maxlength="10" placeholder="9876543210">
+        </div>
+        <button class="primary-btn" onclick="sendFreshOTP()">Send New OTP</button>
+      </div>
+
+      <div id="authStep2" style="display: none;">
+        <div class="form-group">
+          <label>4-Digit OTP Dalein</label>
+          <input type="text" id="otpInput" maxlength="4" placeholder="4-digit OTP" style="letter-spacing: 5px; text-align: center; font-size: 1.2rem; font-weight: bold;">
+          <p id="otpDemoHint" style="font-size: 0.78rem; color: #27ae60; margin-top: 6px; font-weight: 600;"></p>
+        </div>
+        <button class="primary-btn" onclick="verifyFreshOTP()">Verify & Login</button>
+        <div style="margin-top: 10px; display: flex; justify-content: space-between; align-items: center;">
+          <button type="button" class="link-btn" onclick="backToPhoneStep()">Number Badlein</button>
+          <button type="button" class="link-btn" onclick="sendFreshOTP()">🔄 Naya OTP Bhejein</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Checkout Modal -->
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+      <h3 style="font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 15px;">Complete Your Order</h3>
+
+      <form id="orderForm" action="https://formspree.io/f/xeakoaop" method="POST" enctype="multipart/form-data">
+        <input type="hidden" name="Generated_Tracking_ID" id="formTrackingId">
+        <input type="hidden" name="Order_Summary" id="formOrderSummary">
+        <input type="hidden" name="Total_Amount" id="formTotalAmount">
+
+        <div class="form-group">
+          <label>Customer Name *</label>
+          <input type="text" name="Customer_Name" id="orderCustName" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" name="Customer_Phone" id="orderCustPhone" required>
+        </div>
+        <div class="form-group">
+          <label>Full Delivery Address *</label>
+          <textarea name="Delivery_Address" id="orderCustAddress" rows="2" required placeholder="House/Flat No, Landmark, City, State, PIN"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Payment Method *</label>
+          <select name="Payment_Mode" id="paymentMode" onchange="togglePaymentBox()"></select>
+        </div>
+
+        <div class="upi-box" id="upiBox">
+          <p style="font-size: 0.85rem; font-weight: 600;">Payable Amount: <span id="upiAmountText" style="color: var(--primary); font-weight: 700;">₹0</span></p>
+
+          <p style="font-size: 0.75rem; color: #666; margin-top: 10px; font-weight: 600;">Auto Copy UPI + Download QR + Open App:</p>
+          <div class="upi-apps-grid">
+            <button type="button" onclick="payWithAutoDownload('gpay')" class="upi-app-btn gpay">
+              ⚡ Google Pay
+            </button>
+            <button type="button" onclick="payWithAutoDownload('phonepe')" class="upi-app-btn phonepe">
+              ⚡ PhonePe
+            </button>
+            <button type="button" onclick="payWithAutoDownload('paytm')" class="upi-app-btn paytm">
+              ⚡ Paytm
+            </button>
+          </div>
+
+          <button type="button" onclick="payWithAutoDownload('any')" class="primary-btn" style="background: #27ae60; padding: 10px; font-size: 0.9rem; margin-bottom: 10px;">
+            🚀 Copy UPI, Download QR & Open Any UPI App
+          </button>
+
+          <div class="upi-copy-wrap">
+            <span>UPI: <strong id="checkoutUpiIdLabel">9680844919@jio</strong></span>
+            <button type="button" class="copy-btn" onclick="copyUpiId()">Copy UPI ID</button>
+          </div>
+
+          <div class="payment-instructions">
+            💡 <strong>Manual Pay Tip:</strong> Button dabate hi UPI ID copy aur QR code download ho jayega, phir UPI app khulegi—wahan aap QR scan ya UPI ID paste karke aaram se manual payment kar sakte hain.
+          </div>
+
+          <p style="font-size: 0.75rem; color: #777; margin-bottom: 6px;">QR Code:</p>
+          <div class="qr-container">
+            <img id="checkoutQr" src="payment_qr.jpg" alt="Payment QR">
+          </div>
+
+          <button type="button" class="nav-btn" onclick="downloadQRCode()" style="width: 100%; justify-content: center; border-color: #27ae60; color: #27ae60; padding: 8px; margin-top: 6px;">
+            📥 Download QR Code to Phone Gallery
+          </button>
+
+          <div style="margin-top: 15px; text-align: left;">
+            <label style="font-size: 0.82rem; font-weight: 600; color: var(--primary);">12-Digit UTR / Transaction ID (Mandatory) *</label>
+            <input type="text" name="UTR_Number" id="utrField" placeholder="Payment receipt ka 12-digit UTR dalein" maxlength="18" required>
+          </div>
+
+          <div style="margin-top: 12px; text-align: left;">
+            <label style="font-size: 0.82rem; font-weight: 600; color: #333;">Payment Screenshot Upload (Slip / Receipt) *</label>
+            <input type="file" name="Payment_Screenshot" id="screenshotField" accept="image/*" required style="padding: 6px; font-size: 0.8rem; background: #fff;">
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn" id="submitOrderBtn">Confirm & Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal-overlay" id="successModal">
+    <div class="modal-box success-modal-box">
+      <div class="success-icon-wrap">
+        <svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
+      </div>
+
+      <h3 style="font-family: 'Cinzel', serif; color: var(--primary); font-size: 1.4rem;">Payment & Order Successful!</h3>
+      <p style="font-size: 0.85rem; color: #666; margin-top: 4px;">Aapka order confirm ho chuka hai aur aapke mobile number ke orders mein save ho gaya hai.</p>
+
+      <div class="order-receipt-card">
+        <div class="receipt-row"><span style="color: #777;">Customer:</span><strong id="receiptName"></strong></div>
+        <div class="receipt-row"><span style="color: #777;">Total Paid:</span><strong id="receiptAmount" style="color: #27ae60;"></strong></div>
+        <div class="receipt-row"><span style="color: #777;">UTR / Ref No:</span><strong id="receiptUtr"></strong></div>
+        <div class="receipt-row"><span style="color: #777;">Tracking ID:</span><strong id="receiptTracking" style="color: var(--primary); letter-spacing: 1px;"></strong></div>
+      </div>
+
+      <button class="primary-btn" onclick="trackFromSuccess()" style="background: #27ae60; margin-bottom: 8px;">📦 Track My Shipment</button>
+      <button class="nav-btn" onclick="closeSuccessModal()" style="width: 100%; justify-content: center;">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- Track Order Modal -->
+  <div class="modal-overlay" id="trackModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeTrackModal()">&times;</button>
+      <h3 style="font-family: 'Cinzel', serif; color: var(--primary); margin-bottom: 5px;">Track Your Shipment</h3>
+      <p style="font-size: 0.82rem; color: #666; margin-bottom: 15px;">Apni Tracking ID yahan dalein:</p>
+
+      <div style="display: flex; gap: 8px;">
+        <input type="text" id="trackInput" placeholder="Ex: RJ-92817" style="text-transform: uppercase; padding: 10px; border: 1px solid #ccc; border-radius: 6px; flex: 1;">
+        <button class="primary-btn" style="width: auto; padding: 0 16px;" onclick="trackOrder()">Track</button>
+      </div>
+
+      <div class="track-status-box" id="trackStatusBox">
+        <h4 id="trackOrderIdDisplay" style="color: var(--primary); margin-bottom: 4px;"></h4>
+        <div class="live-location-banner">
+          📍 <strong>Current Location:</strong> <span id="trackCurrentLocationDisplay">Bangalore Hub (Order Processing)</span>
+        </div>
+        <p id="trackItemsDisplay" style="font-size: 0.8rem; color: #555;"></p>
+        <p id="trackEstimatedDate" style="font-size: 0.8rem; font-weight: 600; color: #27ae60; margin-top: 4px;"></p>
+
+        <div class="timeline" id="trackTimelineContainer">
+          <div class="timeline-step completed" data-stage="1">
+            <h5>1. Order Confirmed & Placed</h5>
+            <span style="font-size: 0.75rem; color: #888;">Payment verified & logged into system</span>
+          </div>
+          <div class="timeline-step active" data-stage="2">
+            <h5>2. Packed & Quality Checked</h5>
+            <span style="font-size: 0.75rem; color: #888;">Dispatch packaging & hub transfer</span>
+          </div>
+          <div class="timeline-step" data-stage="3">
+            <h5>3. In-Transit (Hub / Courier)</h5>
+            <span id="trackTransitNote" style="font-size: 0.75rem; color: #888;">Moving toward destination city</span>
+          </div>
+          <div class="timeline-step" data-stage="4">
+            <h5>4. Out for Delivery / Delivered</h5>
+            <span style="font-size: 0.75rem; color: #888;">Final delivery at customer address</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyBfa-lcmgZDBodvN0lCGZR6OqXUvoMAL-U",
+      authDomain: "rajshree-store-bec5d.firebaseapp.com",
+      projectId: "rajshree-store-bec5d",
+      storageBucket: "rajshree-store-bec5d.firebasestorage.app",
+      messagingSenderId: "33847138077",
+      appId: "1:33847138077:web:78f1bc764941a45af273f4",
+      measurementId: "G-DDFQLXH9R8"
+    };
+
+    let db = null;
+    let auth = null;
+    let isFirebaseReady = false;
+
+    try {
+      if (window.firebase && firebaseConfig.apiKey && firebaseConfig.apiKey !== "YOUR_API_KEY") {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(firebaseConfig);
+        }
+        db = firebase.firestore();
+        auth = firebase.auth();
+        isFirebaseReady = true;
+      }
+    } catch (e) {
+      console.warn("Firebase initialization failed, falling back to localStorage:", e);
+    }
+
+    const FIRESTORE_COLLECTIONS = {
+      STORE: "rajshree_store",
+      ORDERS: "rajshree_orders"
+    };
+    const DOC_IDS = {
+      CATALOG: "catalog",
+      SETTINGS: "settings"
+    };
+
+    const STORAGE_KEYS = {
+      PRODUCTS: "rajshree_products_v3",
+      SETTINGS: "rajshree_admin_settings_v2",
+      ORDERS: "rajshree_orders"
+    };
+
+    const bridalColours = [
+      "Deep Crimson Red", "Royal Maroon", "Rani Pink", "Wine Velvet",
+      "Scarlet Red", "Rosewood Red", "Peacock Blue", "Plum Magenta",
+      "Ruby Red", "Ivory & Gold"
+    ];
+    const bridalStyles = [
+      "Heavy Zardozi Bridal Lehenga",
+      "Velvet Rajwada Bridal Lehenga",
+      "Banarasi Brocade Bridal Lehenga",
+      "Double Dupatta Dulhan Lehenga"
+    ];
+    const bridalSizes = ["Semi-Stitched (Custom Fit)", "S (Bust 34)", "M (Bust 36)", "L (Bust 38)", "XL (Bust 40)", "XXL (Bust 42)"];
+
+    const sareeColours = [
+      "Crimson Red", "Rani Pink", "Royal Maroon", "Peacock Blue", "Emerald Green",
+      "Mustard Gold", "Plum Wine", "Teal Blue", "Dusty Rose", "Ivory Gold"
+    ];
+    const sareeStyles = [
+      "Banarasi Silk Brocade Saree",
+      "Kanjivaram Zari Border Saree",
+      "Organza Floral Embroidered Saree",
+      "Georgette Sequins Festive Saree"
+    ];
+    const sareeSizes = ["Unstitched + Blouse Piece", "Free Size + Designer Blouse"];
+
+    const kurtiColours = [
+      "Mustard Yellow", "Rani Magenta", "Emerald Green", "Wine Maroon",
+      "Teal Ferozi", "Peach Coral", "Navy Indigo", "Lavender Mauve"
+    ];
+    const kurtiStyles = [
+      "Festive Anarkali Kurta Set",
+      "Chanderi Gota Patti Festive Kurti",
+      "Mirror & Zari Festive Kurti Pant Set",
+      "Straight Silk Festive Kurta Dupatta"
+    ];
+    const kurtiSizes = ["S (Bust 34)", "M (Bust 36)", "L (Bust 38)", "XL (Bust 40)", "XXL (Bust 42)"];
+
+    function calcDiscountPercent(mrp, price) {
+      if (!mrp || mrp <= 0 || price == null || price < 0 || price >= mrp) return 0;
+      return Math.max(1, Math.min(99, Math.round(((mrp - price) / mrp) * 100)));
+    }
+
+    function buildSerialCatalog() {
+      const catalog = [];
+      let nextId = 1;
+
+      for (let i = 1; i <= 100; i++) {
+        const colour = bridalColours[(i - 1) % bridalColours.length];
+        const style = bridalStyles[(i - 1) % bridalStyles.length];
+        const mrp = 5000 + Math.round(((i - 1) / 99) * 5000);
+        const price = 1200 + ((i * 37) % 801);
+        const discount = calcDiscountPercent(mrp, price);
+        const filePath = `Bridal lehanga/Bridal${i}.jpg`;
+        catalog.push({
+          id: nextId++,
+          name: `${colour} ${style} #B${i}`,
+          category: "lehenga",
+          price,
+          originalPrice: mrp,
+          discount,
+          badge: `${colour} • Bridal Exclusive`,
+          image: filePath,
+          images: [filePath],
+          sizes: [...bridalSizes]
+        });
+      }
+
+      for (let i = 1; i <= 35; i++) {
+        const colour = sareeColours[(i - 1) % sareeColours.length];
+        const style = sareeStyles[(i - 1) % sareeStyles.length];
+        const mrp = 3000 + Math.round(((i - 1) / 34) * 2000);
+        const price = 800 + ((i * 29) % 601);
+        const discount = calcDiscountPercent(mrp, price);
+        const fileName = `Saari${i}.jpg`;
+        catalog.push({
+          id: nextId++,
+          name: `${colour} Single ${style} #S${i}`,
+          category: "saree",
+          price,
+          originalPrice: mrp,
+          discount,
+          badge: `${colour} • Single Saree`,
+          image: fileName,
+          images: [fileName],
+          sizes: [...sareeSizes]
+        });
+      }
+
+      for (let i = 1; i <= 30; i++) {
+        const colour = kurtiColours[(i - 1) % kurtiColours.length];
+        const style = kurtiStyles[(i - 1) % kurtiStyles.length];
+        const mrp = 2000 + Math.round(((i - 1) / 29) * 1000);
+        const price = 800 + ((i * 19) % 401);
+        const discount = calcDiscountPercent(mrp, price);
+        const fileName = `Kurti${i}.jpg`;
+        catalog.push({
+          id: nextId++,
+          name: `${colour} ${style} #K${i}`,
+          category: "kurti",
+          price,
+          originalPrice: mrp,
+          discount,
+          badge: `${colour} • Festive Special`,
+          image: fileName,
+          images: [fileName],
+          sizes: [...kurtiSizes]
+        });
+      }
+
+      return catalog;
+    }
+
+    const defaultProducts = buildSerialCatalog();
+
+    const defaultSettings = {
+      upiId: "9680844919@jio",
+      qrImage: "payment_qr.jpg",
+      upiEnabled: true,
+      codEnabled: true,
+      contactPhone: "7357443294",
+      waMessage: "Hi",
+      topBarText: "✨ SPECIAL BRIDAL CLEARANCE SALE | UP TO 80% OFF | FAST 3-5 DAYS DISPATCH ✨",
+      heroTitle: "Elegance Woven for Celebrations",
+      heroSubtitle: "Exclusive Heavy Bridal & Heritage Lehengas, Designer Sarees & Festive Kurtis at Clearance Prices."
+    };
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || "").replace(/\D/g, "").slice(-10);
+    }
+
+    function getProductImages(prod) {
+      if (Array.isArray(prod.images) && prod.images.length > 0) {
+        return prod.images.filter(Boolean);
+      }
+      return prod.image ? [prod.image] : [];
+    }
+
+    function loadProducts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.PRODUCTS));
+        return Array.isArray(saved) && saved.length > 0 ? saved : [...defaultProducts];
+      } catch {
+        return [...defaultProducts];
+      }
+    }
+
+    function saveProductsToStorage(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PRODUCTS, JSON.stringify(list));
+      } catch (e) {
+        console.warn("localStorage quota warning:", e);
+      }
+    }
+
+    function loadSettings() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.SETTINGS));
+        return { ...defaultSettings, ...(saved || {}) };
+      } catch {
+        return { ...defaultSettings };
+      }
+    }
+
+    function saveSettingsToStorage(cfg) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(cfg));
+      } catch (e) {
+        console.warn("Settings storage warning:", e);
+      }
+    }
+
+    function loadLocalOrders() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEYS.ORDERS));
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalOrders(list) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ORDERS, JSON.stringify(list));
+      } catch (e) {
+        console.warn("Orders storage warning:", e);
+      }
+    }
+
+    let products = loadProducts();
+    let adminSettings = loadSettings();
+    let ordersList = loadLocalOrders();
+    let isAdminLoggedIn = false;
+    let failedAdminAttempts = 0;
+    let adminLockUntil = 0;
+    let activeCategory = "all";
+    let cart = [];
+    let loggedInUser = JSON.parse(localStorage.getItem("rajshree_user")) || null;
+    let activeOtpCode = null;
+    let activeOtpExpiresAt = 0;
+    let lastGeneratedTrackingId = "";
+    let currentOrderTotal = 0;
+    let unsubscribeOrdersListener = null;
+    let currentFormGalleryUrls = [];
+
+    function compressImageFileToDataUrl(file, maxWidth = 650, quality = 0.6) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxWidth) {
+              height = Math.round((height * maxWidth) / width);
+              width = maxWidth;
+            }
+
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, width, height);
+
+            resolve(canvas.toDataURL("image/jpeg", quality));
+          };
+          img.onerror = () => reject(new Error("Image load failed"));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error("File read failed"));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processUploadedImageFile(file) {
+      return await compressImageFileToDataUrl(file, 650, 0.6);
+    }
+
+    async function handleMultiProductFilesUpload(inputEl) {
+      const files = Array.from(inputEl.files || []);
+      const statusEl = document.getElementById("multiPhotoUploadStatus");
+      const saveBtn = document.getElementById("saveProdBtn");
+      if (files.length === 0) return;
+
+      const imageFiles = files.filter(f => f.type.startsWith("image/"));
+      if (imageFiles.length === 0) {
+        alert("Kripya sirf image files (JPG, PNG, WEBP) select karein.");
+        inputEl.value = "";
+        return;
+      }
+
+      try {
+        saveBtn.disabled = true;
+        statusEl.style.color = "#1e8449";
+        statusEl.innerText = `⏳ ${imageFiles.length} photo compress ho rahi hain...`;
+
+        for (let i = 0; i < imageFiles.length; i++) {
+          statusEl.innerText = `⏳ Photo ${i + 1} of ${imageFiles.length} compress ho rahi hai...`;
+          const dataUrl = await processUploadedImageFile(imageFiles[i]);
+          currentFormGalleryUrls.push(dataUrl);
+        }
+
+        syncGalleryToInputAndPreview();
+        statusEl.style.color = "#1e8449";
+        statusEl.innerText = `✅ ${imageFiles.length} photo add ho gayi! (Behtar hai path jaise Bridal lehanga/Bridal1.jpg likhein)`;
+      } catch (err) {
+        console.error("Multi product image error:", err);
+        statusEl.style.color = "#c0392b";
+        statusEl.innerText = "❌ Photo process karne mein dikkat aayi.";
+      } finally {
+        saveBtn.disabled = false;
+        inputEl.value = "";
+      }
+    }
+
+    function syncManualUrlsToGallery() {
+      const raw = document.getElementById("prodImageInput").value.trim();
+      const manualList = raw ? raw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      currentFormGalleryUrls = manualList;
+      renderFormImagesPreview();
+    }
+
+    function syncGalleryToInputAndPreview() {
+      currentFormGalleryUrls = currentFormGalleryUrls.filter(Boolean);
+      document.getElementById("prodImageInput").value = currentFormGalleryUrls.join(", ");
+      renderFormImagesPreview();
+    }
+
+    function removeGalleryImageAt(idx) {
+      currentFormGalleryUrls.splice(idx, 1);
+      syncGalleryToInputAndPreview();
+    }
+
+    function renderFormImagesPreview() {
+      const wrap = document.getElementById("prodUploadedImagesPreview");
+      if (!wrap) return;
+      if (currentFormGalleryUrls.length === 0) {
+        wrap.innerHTML = "";
+        return;
+      }
+      wrap.innerHTML = currentFormGalleryUrls.map((src, index) => `
+        <div class="preview-thumb-box" title="${escapeHtml(src)}">
+          <img src="${escapeHtml(src)}" alt="Photo ${index + 1}">
+          <button type="button" class="remove-thumb-btn" onclick="removeGalleryImageAt(${index})">&times;</button>
+        </div>
+      `).join("");
+    }
+
+    async function handleQrCodeFileUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      const statusEl = document.getElementById("qrUploadStatus");
+      const saveBtn = document.getElementById("savePaymentBtn");
+      if (!file) return;
+
+      if (!file.type.startsWith("image/")) {
+        alert("Kripya QR code ke liye image file select karein.");
+        inputEl.value = "";
+        return;
+      }
+
+      try {
+        saveBtn.disabled = true;
+        statusEl.style.color = "#1e8449";
+        statusEl.innerText = "⏳ QR code process ho raha hai...";
+
+        const qrDataUrl = await compressImageFileToDataUrl(file, 550, 0.8);
+        document.getElementById("adminQrImageInput").value = qrDataUrl;
+        updateQrAdminPreview();
+        statusEl.style.color = "#1e8449";
+        statusEl.innerText = "✅ QR code add ho gaya! Ab 'Save & Sync Payment Settings' dabayein.";
+      } catch (err) {
+        console.error("QR image error:", err);
+        statusEl.style.color = "#c0392b";
+        statusEl.innerText = "❌ QR code process karne mein dikkat aayi.";
+      } finally {
+        saveBtn.disabled = false;
+        inputEl.value = "";
+      }
+    }
+
+    function updateQrAdminPreview() {
+      const val = (document.getElementById("adminQrImageInput")?.value || "").trim() || "payment_qr.jpg";
+      const img = document.getElementById("adminQrPreviewImg");
+      if (img) img.src = val;
+    }
+
+    function updateCloudStatusBadge(isConnected, labelOverride) {
+      const badge = document.getElementById("cloudStatusBadge");
+      if (!badge) return;
+      if (isConnected) {
+        badge.classList.remove("offline");
+        badge.innerText = labelOverride || "🟢 Live Cloud Synced";
+      } else {
+        badge.classList.add("offline");
+        badge.innerText = labelOverride || "🟡 Local Storage Mode";
+      }
+    }
+
+    async function syncProductsToCloud(list) {
+      saveProductsToStorage(list);
+      if (!isFirebaseReady || !db) return true;
+      if (auth && !auth.currentUser) {
+        alert("Cloud sync ke liye pehle Admin account se sign-in karein.");
+        return false;
+      }
+      updateCloudStatusBadge(true, "⏳ Syncing Cloud...");
+      try {
+        await db.collection(FIRESTORE_COLLECTIONS.STORE).doc(DOC_IDS.CATALOG).set({
+          items: list,
+          updatedAt: Date.now()
+        });
+        updateCloudStatusBadge(true, "🟢 Live Cloud Synced");
+        return true;
+      } catch (err) {
+        console.error("Firestore product sync error:", err);
+        updateCloudStatusBadge(false, "⚠️ Local Saved (Doc > 1MB)");
+        alert("Cloud document 1 MB limit paar ho gayi hai, isliye changes is browser mein save hain. Image ka file path (jaise Bridal lehanga/Bridal1.jpg, Saari1.jpg, Kurti1.jpg) likhein taaki size kam rahe.");
+        return false;
+      }
+    }
+
+    async function syncSettingsToCloud(cfg) {
+      saveSettingsToStorage(cfg);
+      if (!isFirebaseReady || !db) return true;
+      if (auth && !auth.currentUser) {
+        alert("Cloud sync ke liye pehle Admin account se sign-in karein.");
+        return false;
+      }
+      updateCloudStatusBadge(true, "⏳ Syncing Cloud...");
+      try {
+        await db.collection(FIRESTORE_COLLECTIONS.STORE).doc(DOC_IDS.SETTINGS).set(
+          { ...cfg, updatedAt: Date.now() },
+          { merge: true }
+        );
+        updateCloudStatusBadge(true, "🟢 Live Cloud Synced");
+        return true;
+      } catch (err) {
+        console.error("Firestore settings sync error:", err);
+        updateCloudStatusBadge(false, "⚠️ Auth / Sync Error");
+        alert("Cloud settings sync error: Check karein ki aap Admin se logged-in hain.");
+        return false;
+      }
+    }
+
+    async function saveOrderToCloud(orderObj) {
+      const cleanPhone = normalizePhone(orderObj.customerPhone);
+      const normalizedOrder = {
+        ...orderObj,
+        customerPhone: cleanPhone || orderObj.customerPhone
+      };
+
+      const idx = ordersList.findIndex(o => o.id === normalizedOrder.id);
+      if (idx !== -1) {
+        ordersList[idx] = normalizedOrder;
+      } else {
+        ordersList.unshift(normalizedOrder);
+      }
+      saveLocalOrders(ordersList);
+      updateCustomerAuthUI();
+
+      if (isFirebaseReady && db) {
+        try {
+          await db.collection(FIRESTORE_COLLECTIONS.ORDERS).doc(normalizedOrder.id).set(normalizedOrder);
+        } catch (err) {
+          console.error("Error saving order to Firestore:", err);
+        }
+      }
+    }
+
+    function startAdminOrdersListener() {
+      if (unsubscribeOrdersListener) {
+        unsubscribeOrdersListener();
+        unsubscribeOrdersListener = null;
+      }
+      if (!isFirebaseReady || !db || !auth || !auth.currentUser) {
+        renderAdminOrdersList();
+        updateAdminStats();
+        return;
+      }
+      unsubscribeOrdersListener = db.collection(FIRESTORE_COLLECTIONS.ORDERS)
+        .orderBy("createdAt", "desc")
+        .onSnapshot((snap) => {
+          const cloudOrders = [];
+          snap.forEach(doc => cloudOrders.push({ id: doc.id, ...doc.data() }));
+          ordersList = cloudOrders;
+          saveLocalOrders(ordersList);
+          renderAdminOrdersList();
+          updateAdminStats();
+          updateCustomerAuthUI();
+        }, (err) => {
+          console.error("Orders listener error:", err);
+          renderAdminOrdersList();
+        });
+    }
+
+    function getOrdersForCustomerPhone(phoneRaw) {
+      const target = normalizePhone(phoneRaw);
+      if (!target) return [];
+      return ordersList
+        .filter(o => normalizePhone(o.customerPhone) === target)
+        .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0));
+    }
+
+    async function fetchCustomerOrdersFromCloud(phoneRaw) {
+      const target = normalizePhone(phoneRaw);
+      if (!target || !isFirebaseReady || !db) return;
+      try {
+        const snap = await db.collection(FIRESTORE_COLLECTIONS.ORDERS)
+          .where("customerPhone", "==", target)
+          .get();
+        if (!snap.empty) {
+          snap.forEach(doc => {
+            const data = { id: doc.id, ...doc.data() };
+            const existingIdx = ordersList.findIndex(o => o.id === data.id);
+            if (existingIdx !== -1) {
+              ordersList[existingIdx] = { ...ordersList[existingIdx], ...data };
+            } else {
+              ordersList.unshift(data);
+            }
+          });
+          saveLocalOrders(ordersList);
+          updateCustomerAuthUI();
+          if (document.getElementById("myOrdersModal").classList.contains("active")) {
+            renderMyOrdersModalContent();
+          }
+        }
+      } catch (err) {
+        console.warn("Customer orders cloud fetch fallback:", err);
+      }
+    }
+
+    function startRealtimeCloudListeners() {
+      if (!isFirebaseReady || !db) {
+        updateCloudStatusBadge(false);
+        return;
+      }
+      updateCloudStatusBadge(true);
+
+      if (auth) {
+        auth.onAuthStateChanged((user) => {
+          isAdminLoggedIn = Boolean(user);
+          applyStorefrontSettings();
+          renderProducts(getFilteredProducts());
+          if (!isAdminLoggedIn) {
+            if (unsubscribeOrdersListener) {
+              unsubscribeOrdersListener();
+              unsubscribeOrdersListener = null;
+            }
+            closeAdminDashboardModal();
+          } else {
+            startAdminOrdersListener();
+            updateAdminStats();
+            renderAdminProductList();
+            renderAdminOrdersList();
+          }
+        });
+      }
+
+      db.collection(FIRESTORE_COLLECTIONS.STORE).doc(DOC_IDS.CATALOG)
+        .onSnapshot((docSnap) => {
+          if (docSnap.exists) {
+            const data = docSnap.data();
+            if (Array.isArray(data.items) && data.items.length > 0) {
+              products = data.items;
+              saveProductsToStorage(products);
+              renderProducts(getFilteredProducts());
+              if (isAdminLoggedIn) {
+                renderAdminProductList();
+                updateAdminStats();
+              }
+            }
+          } else if (auth && auth.currentUser) {
+            syncProductsToCloud(products);
+          }
+        }, (err) => {
+          console.error("Catalog listener error:", err);
+          updateCloudStatusBadge(false, "⚠️ Cloud Read Error");
+        });
+
+      db.collection(FIRESTORE_COLLECTIONS.STORE).doc(DOC_IDS.SETTINGS)
+        .onSnapshot((docSnap) => {
+          if (docSnap.exists) {
+            const data = docSnap.data();
+            adminSettings = { ...adminSettings, ...data };
+            saveSettingsToStorage(adminSettings);
+            applyStorefrontSettings();
+            if (document.getElementById("checkoutModal").classList.contains("active")) {
+              populatePaymentSelect();
+              togglePaymentBox();
+            }
+            if (isAdminLoggedIn) {
+              populateAdminForms();
+              updateAdminStats();
+            }
+          } else if (auth && auth.currentUser) {
+            syncSettingsToCloud(adminSettings);
+          }
+        }, (err) => {
+          console.error("Settings listener error:", err);
+        });
+    }
+
+    function renderAdminOrdersList() {
+      const container = document.getElementById("adminOrdersListContainer");
+      if (!container) return;
+
+      const q = (document.getElementById("adminOrderSearch")?.value || "").trim().toLowerCase();
+      const filtered = ordersList.filter(o =>
+        String(o.id || "").toLowerCase().includes(q) ||
+        String(o.customerName || "").toLowerCase().includes(q) ||
+        String(o.customerPhone || "").toLowerCase().includes(q) ||
+        String(o.currentLocation || "").toLowerCase().includes(q) ||
+        String(o.deliveryAddress || "").toLowerCase().includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="text-align: center; color: #888; padding: 24px;">Abhi koi matching order nahi mila.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(o => {
+        const stage = Number(o.stage) || 2;
+        const locVal = o.currentLocation || "Bangalore Hub (Packed)";
+        return `
+          <div class="order-admin-card">
+            <div class="order-admin-top">
+              <div>
+                <span class="order-tid-badge">${escapeHtml(o.id)}</span>
+                <strong style="margin-left: 8px; font-size: 0.9rem;">${escapeHtml(o.customerName || "Customer")}</strong>
+                <span style="color: #666; font-size: 0.78rem;"> • ${escapeHtml(o.date || "")}</span>
+              </div>
+              <strong style="color: #27ae60; font-size: 0.92rem;">${escapeHtml(o.totalAmount || "")}</strong>
+            </div>
+
+            <div class="order-cust-details">
+              <p><strong>📞 Phone:</strong> ${escapeHtml(o.customerPhone || "-")} | <strong>💳 Payment:</strong> ${escapeHtml(o.paymentMode || "-")} | <strong>UTR:</strong> ${escapeHtml(o.utr || "-")}</p>
+              <p><strong>🏠 Delivery Address:</strong> ${escapeHtml(o.deliveryAddress || "-")}</p>
+              <p><strong>🛍️ Items:</strong> ${escapeHtml(o.items || "-")}</p>
+              <p><strong>📍 Current Location:</strong> <span style="color: var(--primary); font-weight: 700;">${escapeHtml(locVal)}</span></p>
+            </div>
+
+            <div class="order-tracking-editor">
+              <div>
+                <label>Customer Ke Liye Current Location / Hub Likhein</label>
+                <input type="text" id="loc-input-${escapeHtml(o.id)}" value="${escapeHtml(locVal)}" placeholder="Ex: Kota Hub / Jaipur Transit / Out for Delivery">
+              </div>
+              <div>
+                <label>Shipment Stage</label>
+                <select id="stage-input-${escapeHtml(o.id)}">
+                  <option value="1" ${stage === 1 ? "selected" : ""}>1. Order Confirmed</option>
+                  <option value="2" ${stage === 2 ? "selected" : ""}>2. Packed & Quality Checked</option>
+                  <option value="3" ${stage === 3 ? "selected" : ""}>3. In-Transit (Hub)</option>
+                  <option value="4" ${stage === 4 ? "selected" : ""}>4. Out for Delivery / Delivered</option>
+                </select>
+              </div>
+              <button type="button" class="save-track-btn" onclick="updateOrderTrackingInAdmin('${escapeHtml(o.id)}')">Save Tracking</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function updateOrderTrackingInAdmin(orderId) {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      const locInput = document.getElementById(`loc-input-${orderId}`);
+      const stageInput = document.getElementById(`stage-input-${orderId}`);
+      if (!locInput || !stageInput) return;
+
+      const newLocation = locInput.value.trim();
+      const newStage = Number(stageInput.value) || 2;
+      if (!newLocation) {
+        alert("Kripya current location likhein (jaise city/hub ka naam).");
+        return;
+      }
+
+      const stageLabels = {
+        1: "Order Confirmed",
+        2: "Packed & Quality Checked",
+        3: "In-Transit",
+        4: "Out for Delivery / Delivered"
+      };
+
+      const existing = ordersList.find(o => o.id === orderId);
+      if (!existing) return;
+
+      const updatedOrder = {
+        ...existing,
+        currentLocation: newLocation,
+        stage: newStage,
+        status: stageLabels[newStage] || existing.status,
+        updatedAt: Date.now()
+      };
+
+      await saveOrderToCloud(updatedOrder);
+      renderAdminOrdersList();
+      alert(`Tracking update ho gaya (${orderId}): ${newLocation}`);
+    }
+
+    function formatWaNumber(rawPhone) {
+      const digitsOnly = String(rawPhone || "").replace(/\D/g, "");
+      if (!digitsOnly) return "917357443294";
+      if (digitsOnly.length === 10) return "91" + digitsOnly;
+      return digitsOnly;
+    }
+
+    function buildWhatsAppUrl(phoneRaw, messageRaw) {
+      const waCleanNum = formatWaNumber(phoneRaw);
+      const msgText = String(messageRaw ?? "Hi").trim() || "Hi";
+      return `https://wa.me/${waCleanNum}?text=${encodeURIComponent(msgText)}`;
+    }
+
+    function applyStorefrontSettings() {
+      document.getElementById("topBarText").innerText = adminSettings.topBarText;
+      document.getElementById("heroTitleText").innerText = adminSettings.heroTitle;
+      document.getElementById("heroSubtitleText").innerText = adminSettings.heroSubtitle;
+      document.getElementById("footerUpiDisplay").innerText = adminSettings.upiId;
+      document.getElementById("checkoutUpiIdLabel").innerText = adminSettings.upiId;
+
+      const phoneDisplay = adminSettings.contactPhone || defaultSettings.contactPhone;
+      const waCleanNum = formatWaNumber(phoneDisplay);
+      const defaultMsg = adminSettings.waMessage || defaultSettings.waMessage;
+      const waUrl = buildWhatsAppUrl(phoneDisplay, defaultMsg);
+
+      document.getElementById("footerPhoneDisplay").innerText = phoneDisplay;
+      document.getElementById("footerPhoneLink").href = `tel:+${waCleanNum}`;
+      const headerHelpBtn = document.getElementById("headerWaHelpBtn");
+      if (headerHelpBtn) headerHelpBtn.href = waUrl;
+      document.getElementById("floatingWaLink").href = waUrl;
+
+      const bridalBtn = document.getElementById("bridalWaBtn");
+      const kurtiBtn = document.getElementById("kurtiWaBtn");
+      const saariBtn = document.getElementById("saariWaBtn");
+      if (bridalBtn) bridalBtn.href = buildWhatsAppUrl(phoneDisplay, defaultMsg);
+      if (kurtiBtn) kurtiBtn.href = buildWhatsAppUrl(phoneDisplay, defaultMsg);
+      if (saariBtn) saariBtn.href = buildWhatsAppUrl(phoneDisplay, defaultMsg);
+
+      const adminBtn = document.getElementById("adminHeaderBtn");
+      if (isAdminLoggedIn) {
+        document.body.classList.add("admin-mode");
+        adminBtn.classList.add("admin-active");
+        adminBtn.innerText = "🛠️ Admin Panel";
+      } else {
+        document.body.classList.remove("admin-mode");
+        adminBtn.classList.remove("admin-active");
+        adminBtn.innerText = "🔐 Admin";
+      }
+    }
+
+    function handleAdminButtonClick() {
+      if (isAdminLoggedIn) {
+        openAdminDashboard();
+      } else {
+        document.getElementById("adminPasswordInput").value = "";
+        document.getElementById("adminLockStatus").innerText = "";
+        document.getElementById("adminLoginModal").classList.add("active");
+      }
+    }
+
+    function closeAdminLoginModal() {
+      document.getElementById("adminLoginModal").classList.remove("active");
+    }
+
+    async function verifyAdminLogin() {
+      const now = Date.now();
+      if (now < adminLockUntil) {
+        const secsLeft = Math.ceil((adminLockUntil - now) / 1000);
+        document.getElementById("adminLockStatus").innerText = `Zyada galat koshishein! ${secsLeft}s baad dobara try karein.`;
+        return;
+      }
+
+      const email = document.getElementById("adminEmailInput").value.trim();
+      const password = document.getElementById("adminPasswordInput").value;
+
+      if (!email || !password) {
+        alert("Kripya Admin Email aur Password dono dalein.");
+        return;
+      }
+
+      if (!isFirebaseReady || !auth) {
+        alert("Firebase Authentication ready nahi hai. Kripya firebaseConfig check karein.");
+        return;
+      }
+
+      const btn = document.getElementById("adminLoginSubmitBtn");
+      btn.disabled = true;
+      btn.innerText = "Verifying...";
+
+      try {
+        await auth.signInWithEmailAndPassword(email, password);
+        failedAdminAttempts = 0;
+        adminLockUntil = 0;
+        document.getElementById("adminPasswordInput").value = "";
+        document.getElementById("adminLockStatus").innerText = "";
+        closeAdminLoginModal();
+        openAdminDashboard();
+      } catch (err) {
+        failedAdminAttempts += 1;
+        if (failedAdminAttempts >= 3) {
+          adminLockUntil = Date.now() + 30000;
+          failedAdminAttempts = 0;
+          document.getElementById("adminLockStatus").innerText = "3 galat attempts! 30 second ke liye login lock kiya gaya hai.";
+        } else {
+          document.getElementById("adminLockStatus").innerText = `Login fail (${failedAdminAttempts}/3): Email ya password galat hai.`;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "Sign In to Admin Dashboard";
+      }
+    }
+
+    async function logoutAdmin() {
+      if (auth && auth.currentUser) {
+        await auth.signOut();
+      }
+      isAdminLoggedIn = false;
+      closeAdminDashboardModal();
+      applyStorefrontSettings();
+      renderProducts(getFilteredProducts());
+    }
+
+    function openAdminDashboard() {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      populateAdminForms();
+      updateAdminStats();
+      renderAdminProductList();
+      renderAdminOrdersList();
+      document.getElementById("adminDashboardModal").classList.add("active");
+    }
+
+    function closeAdminDashboardModal() {
+      document.getElementById("adminDashboardModal").classList.remove("active");
+    }
+
+    function switchAdminTab(tabId, btnEl) {
+      document.querySelectorAll(".admin-tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".admin-panel").forEach(p => p.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById(tabId).classList.add("active");
+    }
+
+    function populateAdminForms() {
+      document.getElementById("toggleUpiEnabled").checked = Boolean(adminSettings.upiEnabled);
+      document.getElementById("toggleCodEnabled").checked = Boolean(adminSettings.codEnabled);
+      document.getElementById("adminUpiIdInput").value = adminSettings.upiId;
+      document.getElementById("adminQrImageInput").value = adminSettings.qrImage;
+      updateQrAdminPreview();
+
+      document.getElementById("adminContactPhoneInput").value = adminSettings.contactPhone || defaultSettings.contactPhone;
+      document.getElementById("adminWaMessageInput").value = adminSettings.waMessage || defaultSettings.waMessage;
+      document.getElementById("adminTopBarInput").value = adminSettings.topBarText;
+      document.getElementById("adminHeroTitleInput").value = adminSettings.heroTitle;
+      document.getElementById("adminHeroSubInput").value = adminSettings.heroSubtitle;
+    }
+
+    function updateAdminStats() {
+      document.getElementById("statTotalProducts").innerText = products.length;
+      document.getElementById("tabProdCount").innerText = products.length;
+      document.getElementById("statTotalOrders").innerText = ordersList.length;
+      document.getElementById("tabOrderCount").innerText = ordersList.length;
+
+      const avgDisc = products.length
+        ? Math.round(products.reduce((sum, p) => sum + (Number(p.discount) || 0), 0) / products.length)
+        : 0;
+      document.getElementById("statAvgDiscount").innerText = avgDisc + "%";
+
+      const modes = [];
+      if (adminSettings.upiEnabled) modes.push("UPI");
+      if (adminSettings.codEnabled) modes.push("COD");
+      document.getElementById("statPaymentModes").innerText = modes.length ? modes.join(" + ") : "None";
+    }
+
+    function autoCalcDiscountFromPrices() {
+      const mrp = Number(document.getElementById("prodOriginalPriceInput").value);
+      const price = Number(document.getElementById("prodPriceInput").value);
+      if (mrp > 0 && price >= 0 && price <= mrp) {
+        const disc = Math.round(((mrp - price) / mrp) * 100);
+        document.getElementById("prodDiscountInput").value = disc;
+      }
+    }
+
+    function autoCalcPriceFromDiscount() {
+      const mrp = Number(document.getElementById("prodOriginalPriceInput").value);
+      const disc = Number(document.getElementById("prodDiscountInput").value);
+      if (mrp > 0 && disc >= 0 && disc < 100) {
+        const calcPrice = Math.round(mrp - (mrp * disc) / 100);
+        document.getElementById("prodPriceInput").value = calcPrice;
+      }
+    }
+
+    function resetProductForm() {
+      document.getElementById("prodFormHeading").innerText = "Naya Product Add Karein";
+      document.getElementById("editProdId").value = "";
+      document.getElementById("prodNameInput").value = "";
+      document.getElementById("prodCategoryInput").value = "lehenga";
+      document.getElementById("prodBadgeInput").value = "New Arrival";
+      document.getElementById("prodOriginalPriceInput").value = "";
+      document.getElementById("prodPriceInput").value = "";
+      document.getElementById("prodDiscountInput").value = "";
+      document.getElementById("prodImageInput").value = "";
+      document.getElementById("prodMultiFilesInput").value = "";
+      document.getElementById("multiPhotoUploadStatus").innerText = "";
+      document.getElementById("prodSizesInput").value = "Free Size, S (Bust 34), M (Bust 36), L (Bust 38), XL (Bust 40)";
+      document.getElementById("saveProdBtn").innerText = "Save & Sync Product";
+      currentFormGalleryUrls = [];
+      renderFormImagesPreview();
+    }
+
+    function editProductById(id) {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      const prod = products.find(p => p.id === id);
+      if (!prod) return;
+
+      openAdminDashboard();
+      const tabBtns = document.querySelectorAll(".admin-tab-btn");
+      switchAdminTab("tabAddEdit", tabBtns[1]);
+
+      const gallery = getProductImages(prod);
+      currentFormGalleryUrls = [...gallery];
+
+      const computedDisc = calcDiscountPercent(Number(prod.originalPrice), Number(prod.price));
+
+      document.getElementById("prodFormHeading").innerText = `Product Edit Karein (#${prod.id}): ${prod.name}`;
+      document.getElementById("editProdId").value = prod.id;
+      document.getElementById("prodNameInput").value = prod.name;
+      document.getElementById("prodCategoryInput").value = prod.category;
+      document.getElementById("prodBadgeInput").value = prod.badge || "";
+      document.getElementById("prodOriginalPriceInput").value = prod.originalPrice;
+      document.getElementById("prodPriceInput").value = prod.price;
+      document.getElementById("prodDiscountInput").value = prod.discount ?? computedDisc;
+      document.getElementById("prodImageInput").value = gallery.join(", ");
+      document.getElementById("prodSizesInput").value = (prod.sizes || []).join(", ");
+      document.getElementById("saveProdBtn").innerText = "Update & Sync Product";
+      renderFormImagesPreview();
+    }
+
+    async function saveProductFromAdmin() {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      const editId = document.getElementById("editProdId").value;
+      const name = document.getElementById("prodNameInput").value.trim();
+      const category = document.getElementById("prodCategoryInput").value;
+      const badge = document.getElementById("prodBadgeInput").value.trim() || "Special Offer";
+      const price = Number(document.getElementById("prodPriceInput").value);
+      let originalPrice = Number(document.getElementById("prodOriginalPriceInput").value);
+      let discount = Number(document.getElementById("prodDiscountInput").value);
+
+      const manualRaw = document.getElementById("prodImageInput").value.trim();
+      const manualList = manualRaw ? manualRaw.split(",").map(s => s.trim()).filter(Boolean) : [];
+      const finalImages = currentFormGalleryUrls.length > 0 ? [...currentFormGalleryUrls] : manualList;
+      const mainImage = finalImages[0] || "";
+
+      const sizesRaw = document.getElementById("prodSizesInput").value.trim();
+      const sizes = sizesRaw ? sizesRaw.split(",").map(s => s.trim()).filter(Boolean) : ["Free Size"];
+
+      if (!name || !price || price <= 0 || !mainImage) {
+        alert("Kripya Product Name, Selling Price aur Image Path (jaise Bridal lehanga/Bridal1.jpg, Saari1.jpg, Kurti1.jpg) zaroor dalein.");
+        return;
+      }
+
+      if (!originalPrice || originalPrice < price) {
+        originalPrice = discount > 0 && discount < 100 ? Math.round(price / (1 - discount / 100)) : price;
+      }
+      if (originalPrice > price) {
+        discount = calcDiscountPercent(originalPrice, price);
+      } else {
+        discount = 0;
+      }
+
+      const btn = document.getElementById("saveProdBtn");
+      btn.disabled = true;
+      btn.innerText = "Syncing...";
+
+      if (editId) {
+        const idx = products.findIndex(p => String(p.id) === String(editId));
+        if (idx !== -1) {
+          products[idx] = {
+            ...products[idx],
+            name,
+            category,
+            badge,
+            price,
+            originalPrice,
+            discount: Math.max(0, Math.min(99, discount || 0)),
+            image: mainImage,
+            images: finalImages,
+            sizes
+          };
+        }
+      } else {
+        const nextId = products.length ? Math.max(...products.map(p => Number(p.id) || 0)) + 1 : 1;
+        products.unshift({
+          id: nextId,
+          name,
+          category,
+          badge,
+          price,
+          originalPrice,
+          discount: Math.max(0, Math.min(99, discount || 0)),
+          image: mainImage,
+          images: finalImages,
+          sizes
+        });
+      }
+
+      const synced = await syncProductsToCloud(products);
+      renderProducts(getFilteredProducts());
+      renderAdminProductList();
+      updateAdminStats();
+      resetProductForm();
+      btn.disabled = false;
+      if (synced) {
+        alert("Product (naam, size, MRP, selling price, discount aur photo) save aur live sync ho gaya hai!");
+      }
+    }
+
+    async function deleteProductById(id) {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      if (!confirm("Kya aap is product ko hatana chahte hain?")) return;
+      products = products.filter(p => p.id !== id);
+      await syncProductsToCloud(products);
+      renderProducts(getFilteredProducts());
+      renderAdminProductList();
+      updateAdminStats();
+    }
+
+    function renderAdminProductList() {
+      const container = document.getElementById("adminProductListContainer");
+      const q = (document.getElementById("adminProdSearch")?.value || "").trim().toLowerCase();
+      const filtered = products.filter(p =>
+        p.name.toLowerCase().includes(q) ||
+        p.category.toLowerCase().includes(q) ||
+        String(p.badge || "").toLowerCase().includes(q) ||
+        String(p.image || "").toLowerCase().includes(q) ||
+        String(p.id).includes(q)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<p style="padding: 16px; text-align: center; color: #888;">Koi product nahi mila.</p>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(p => {
+        const imgs = getProductImages(p);
+        const sizeSummary = (p.sizes || []).join(", ");
+        const dispDisc = calcDiscountPercent(Number(p.originalPrice), Number(p.price));
+        return `
+          <div class="admin-prod-item">
+            <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(p.name)}">
+            <div class="admin-prod-meta">
+              <strong>#${escapeHtml(p.id)} - ${escapeHtml(p.name)}</strong>
+              <span>Sell: ₹${Number(p.price).toLocaleString("en-IN")}</span>
+              <small style="color:#888; text-decoration:line-through;">MRP: ₹${Number(p.originalPrice).toLocaleString("en-IN")}</small>
+              <small style="color:#e74c3c; font-weight:700;"> (${escapeHtml(dispDisc)}% OFF • ${escapeHtml(imgs[0])})</small>
+              <div style="font-size:0.73rem; color:#555; margin-top:2px;">Sizes: ${escapeHtml(sizeSummary)}</div>
+            </div>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="mini-admin-btn mini-edit" onclick="editProductById(${p.id})">Edit</button>
+              <button type="button" class="mini-admin-btn mini-del" onclick="deleteProductById(${p.id})">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function savePaymentSettings() {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      const upiEnabled = document.getElementById("toggleUpiEnabled").checked;
+      const codEnabled = document.getElementById("toggleCodEnabled").checked;
+      const upiId = document.getElementById("adminUpiIdInput").value.trim();
+      const qrImage = document.getElementById("adminQrImageInput").value.trim() || "payment_qr.jpg";
+
+      if (!upiEnabled && !codEnabled) {
+        alert("Kam se kam ek payment method (UPI ya COD) ON rakhein.");
+        return;
+      }
+      if (upiEnabled && !upiId) {
+        alert("Online UPI ON hai, isliye UPI ID zaroor dalein.");
+        return;
+      }
+
+      const btn = document.getElementById("savePaymentBtn");
+      btn.disabled = true;
+      btn.innerText = "Syncing...";
+
+      adminSettings = {
+        ...adminSettings,
+        upiEnabled,
+        codEnabled,
+        upiId: upiId || adminSettings.upiId,
+        qrImage
+      };
+      await syncSettingsToCloud(adminSettings);
+      applyStorefrontSettings();
+      updateAdminStats();
+      btn.disabled = false;
+      btn.innerText = "Save & Sync Payment Settings";
+      alert("Payment aur QR code settings live update ho gayi hain!");
+    }
+
+    async function saveStoreSettings() {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      const contactPhone = document.getElementById("adminContactPhoneInput").value.trim() || defaultSettings.contactPhone;
+      const waMessage = document.getElementById("adminWaMessageInput").value.trim() || defaultSettings.waMessage;
+      const topBarText = document.getElementById("adminTopBarInput").value.trim() || defaultSettings.topBarText;
+      const heroTitle = document.getElementById("adminHeroTitleInput").value.trim() || defaultSettings.heroTitle;
+      const heroSubtitle = document.getElementById("adminHeroSubInput").value.trim() || defaultSettings.heroSubtitle;
+
+      const btn = document.getElementById("saveStoreBtn");
+      btn.disabled = true;
+      btn.innerText = "Syncing...";
+
+      adminSettings = {
+        ...adminSettings,
+        contactPhone,
+        waMessage,
+        topBarText,
+        heroTitle,
+        heroSubtitle
+      };
+      await syncSettingsToCloud(adminSettings);
+      applyStorefrontSettings();
+      btn.disabled = false;
+      btn.innerText = "Save & Sync Store Settings";
+      alert("Contact number, chat message aur store settings live save ho gayi hain!");
+    }
+
+    async function resetAllStoreData() {
+      if (!isAdminLoggedIn) {
+        handleAdminButtonClick();
+        return;
+      }
+      if (!confirm("Kya aap sabhi admin changes reset karke default products (Bridal lehanga/Bridal1-100, Saari1-35, Kurti1-30) aur settings wapas lana chahte hain?")) return;
+      localStorage.removeItem(STORAGE_KEYS.PRODUCTS);
+      localStorage.removeItem(STORAGE_KEYS.SETTINGS);
+      products = [...defaultProducts];
+      adminSettings = { ...defaultSettings };
+      await syncProductsToCloud(products);
+      await syncSettingsToCloud(adminSettings);
+      applyStorefrontSettings();
+      renderProducts(getFilteredProducts());
+      populateAdminForms();
+      updateAdminStats();
+      renderAdminProductList();
+      alert("Store nayi serial series par reset ho gaya hai.");
+    }
+
+    const grid = document.getElementById("productGrid");
+
+    function getFilteredProducts() {
+      if (activeCategory === "all") return products;
+      return products.filter(p => String(p.category || "").toLowerCase() === String(activeCategory).toLowerCase());
+    }
+
+    function renderProducts(items) {
+      grid.innerHTML = "";
+      if (items.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1/-1; text-align: center; color: #888; padding: 40px 0;">Is category me abhi koi design uplabdh nahi hai.</p>`;
+        return;
+      }
+      items.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.setAttribute("data-cat", p.category);
+
+        const imgs = getProductImages(p);
+        const sizeOptions = (p.sizes || ["Free Size"]).map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+        const multiBadge = imgs.length > 1 ? `<span class="photo-count-pill">📷 ${imgs.length} Photos</span>` : "";
+        const dispDisc = calcDiscountPercent(Number(p.originalPrice), Number(p.price));
+
+        card.innerHTML = `
+          <div class="discount-tag">${escapeHtml(dispDisc)}% OFF</div>
+          <div class="admin-card-actions">
+            <button type="button" class="mini-admin-btn mini-edit" onclick="editProductById(${p.id})">✏️ Edit</button>
+            <button type="button" class="mini-admin-btn mini-del" onclick="deleteProductById(${p.id})">🗑️</button>
+          </div>
+          <div class="card-img-wrap" onclick="openProductDetailModal(${p.id})">
+            <img src="${escapeHtml(imgs[0])}" alt="${escapeHtml(p.name)}">
+            ${multiBadge}
+          </div>
+          <div class="card-body">
+            <div>
+              <span class="category-badge">${escapeHtml(p.badge)}</span>
+              <h3 class="card-title" onclick="openProductDetailModal(${p.id})">${escapeHtml(p.name)}</h3>
+              <div class="price-box">
+                <span class="card-price">₹${Number(p.price).toLocaleString("en-IN")}</span>
+                <span class="original-price">₹${Number(p.originalPrice).toLocaleString("en-IN")}</span>
+                <span class="discount-percent">(${escapeHtml(dispDisc)}% OFF)</span>
+              </div>
+            </div>
+            <div>
+              <label style="font-size:0.75rem; color:#666;">Size Chunein:</label>
+              <select class="size-select" id="size-pick-${p.id}">${sizeOptions}</select>
+              <div class="card-btn-row">
+                <button class="add-cart-btn" onclick="addToCart(${p.id})">Add to Bag 🛍️</button>
+                <button type="button" class="view-photo-btn" onclick="openProductDetailModal(${p.id})" title="Puri Photo Dekhein">🔍 Photo</button>
+              </div>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function openProductDetailModal(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+      const sizeOptions = (prod.sizes || ["Free Size"]).map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+      const thumbsHtml = imgs.map((src, idx) => `
+        <img src="${escapeHtml(src)}" class="thumb-item ${idx === 0 ? 'active' : ''}" onclick="switchDetailMainPhoto(this, '${escapeHtml(src).replace(/'/g, "\\'")}')" alt="View ${idx + 1}">
+      `).join("");
+      const dispDisc = calcDiscountPercent(Number(prod.originalPrice), Number(prod.price));
+
+      document.getElementById("productDetailContent").innerHTML = `
+        <div>
+          <div class="main-photo-stage">
+            <img id="detailMainPhotoImg" src="${escapeHtml(imgs[0])}" alt="${escapeHtml(prod.name)}">
+          </div>
+          <div class="thumb-strip">${thumbsHtml}</div>
+        </div>
+        <div style="text-align: left;">
+          <span class="category-badge">${escapeHtml(prod.badge)} • ${escapeHtml(prod.category.toUpperCase())}</span>
+          <h3 style="font-family: 'Cinzel', serif; color: var(--primary); font-size: 1.35rem; margin: 6px 0 10px;">${escapeHtml(prod.name)}</h3>
+          <div class="price-box" style="margin-bottom: 14px;">
+            <span class="card-price" style="font-size: 1.45rem;">₹${Number(prod.price).toLocaleString("en-IN")}</span>
+            <span class="original-price">₹${Number(prod.originalPrice).toLocaleString("en-IN")}</span>
+            <span class="discount-percent">(${escapeHtml(dispDisc)}% OFF)</span>
+          </div>
+          <p style="font-size: 0.84rem; color: #555; margin-bottom: 14px;">
+            • Fast 3-5 Days Dispatch<br>
+            • 7-Day Easy Size Exchange<br>
+            • ${imgs.length} High-Resolution View${imgs.length > 1 ? "s" : ""} Available
+          </p>
+          <div class="form-group">
+            <label>Size Chunein:</label>
+            <select class="size-select" id="detail-size-pick-${prod.id}">${sizeOptions}</select>
+          </div>
+          <button type="button" class="primary-btn" onclick="addFromDetailModal(${prod.id})">Add to Bag 🛍️</button>
+        </div>
+      `;
+      document.getElementById("productDetailModal").classList.add("active");
+    }
+
+    function switchDetailMainPhoto(thumbEl, src) {
+      const mainImg = document.getElementById("detailMainPhotoImg");
+      if (mainImg) mainImg.src = src;
+      document.querySelectorAll("#productDetailModal .thumb-item").forEach(el => el.classList.remove("active"));
+      if (thumbEl) thumbEl.classList.add("active");
+    }
+
+    function addFromDetailModal(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+      const sizeDropdown = document.getElementById(`detail-size-pick-${productId}`);
+      const selectedSize = sizeDropdown ? sizeDropdown.value : "Semi-Stitched (Custom Fit)";
+
+      cart.push({
+        ...prod,
+        image: imgs[0],
+        cartItemId: Date.now() + Math.random(),
+        selectedSize
+      });
+      updateCartUI();
+      closeProductDetailModal();
+      toggleDrawer();
+    }
+
+    function closeProductDetailModal() {
+      document.getElementById("productDetailModal").classList.remove("active");
+    }
+
+    function filterItems(cat, btnEl) {
+      activeCategory = cat;
+      const btns = document.querySelectorAll(".filter-btn");
+      btns.forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts(getFilteredProducts());
+    }
+
+    function toggleDrawer() {
+      document.getElementById("cartDrawer").classList.toggle("open");
+    }
+
+    function addToCart(productId) {
+      const prod = products.find(p => p.id === productId);
+      if (!prod) return;
+      const imgs = getProductImages(prod);
+      const sizeDropdown = document.getElementById(`size-pick-${productId}`);
+      const selectedSize = sizeDropdown ? sizeDropdown.value : "Semi-Stitched (Custom Fit)";
+
+      cart.push({
+        ...prod,
+        image: imgs[0],
+        cartItemId: Date.now() + Math.random(),
+        selectedSize: selectedSize
+      });
+
+      updateCartUI();
+      toggleDrawer();
+    }
+
+    function removeFromCart(cartItemId) {
+      cart = cart.filter(item => item.cartItemId !== cartItemId);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cartCount");
+      const container = document.getElementById("cartItemsContainer");
+      const totalEl = document.getElementById("cartTotalPrice");
+
+      countEl.innerText = cart.length;
+
+      if (cart.length === 0) {
+        container.innerHTML = `<p style="text-align: center; color: #888; margin-top: 40px;">Aapka Cart abhi khali hai.</p>`;
+        totalEl.innerText = "₹0";
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = "";
+
+      cart.forEach(item => {
+        total += Number(item.price) || 0;
+        const itemRow = document.createElement("div");
+        itemRow.className = "cart-item";
+        itemRow.innerHTML = `
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}">
+          <div class="cart-item-info">
+            <h4>${escapeHtml(item.name)}</h4>
+            <p>Size: <strong>${escapeHtml(item.selectedSize)}</strong></p>
+            <span class="cart-item-price">₹${Number(item.price).toLocaleString("en-IN")}</span>
+          </div>
+          <button class="remove-btn" onclick="removeFromCart(${item.cartItemId})">Hatao</button>
+        `;
+        container.appendChild(itemRow);
+      });
+
+      totalEl.innerText = `₹${total.toLocaleString("en-IN")}`;
+    }
+
+    function proceedToCheckout() {
+      if (cart.length === 0) {
+        alert("Pehle cart me koi item add karein.");
+        return;
+      }
+
+      if (!loggedInUser || !loggedInUser.phone) {
+        toggleDrawer();
+        alert("Kripya order place karne se pehle apna mobile number login/verify karein.");
+        openAuthModal();
+        return;
+      }
+
+      toggleDrawer();
+      openCheckoutModal();
+    }
+
+    function populatePaymentSelect() {
+      const select = document.getElementById("paymentMode");
+      const prevValue = select.value;
+      select.innerHTML = "";
+      if (adminSettings.upiEnabled) {
+        const opt = document.createElement("option");
+        opt.value = "Online UPI";
+        opt.textContent = "Online UPI (Auto Copy UPI + QR Download + App)";
+        select.appendChild(opt);
+      }
+      if (adminSettings.codEnabled) {
+        const opt = document.createElement("option");
+        opt.value = "Cash on Delivery";
+        opt.textContent = "Cash on Delivery (COD)";
+        select.appendChild(opt);
+      }
+      if ([...select.options].some(o => o.value === prevValue)) {
+        select.value = prevValue;
+      }
+    }
+
+    function openCheckoutModal() {
+      const modal = document.getElementById("checkoutModal");
+      currentOrderTotal = cart.reduce((acc, item) => acc + (Number(item.price) || 0), 0);
+
+      lastGeneratedTrackingId = "RJ-" + Math.floor(10000 + Math.random() * 90000);
+      document.getElementById("formTrackingId").value = lastGeneratedTrackingId;
+      document.getElementById("formOrderSummary").value = cart.map(c => `${c.name} [Size: ${c.selectedSize}] - ₹${c.price}`).join(" | ");
+      document.getElementById("formTotalAmount").value = "₹" + currentOrderTotal.toLocaleString("en-IN");
+      document.getElementById("upiAmountText").innerText = "₹" + currentOrderTotal.toLocaleString("en-IN");
+      document.getElementById("checkoutUpiIdLabel").innerText = adminSettings.upiId;
+
+      const qrEl = document.getElementById("checkoutQr");
+      const qrSrc = adminSettings.qrImage || "payment_qr.jpg";
+      qrEl.src = qrSrc + (qrSrc.startsWith("http") ? (qrSrc.includes("?") ? "&" : "?") + "v=" + Date.now() : "");
+
+      if (loggedInUser) {
+        document.getElementById("orderCustName").value = loggedInUser.name || "";
+        document.getElementById("orderCustPhone").value = loggedInUser.phone || "";
+      }
+
+      populatePaymentSelect();
+      togglePaymentBox();
+      modal.classList.add("active");
+    }
+
+    function copyTextSafely(text) {
+      if (!text) return Promise.resolve();
+      if (navigator.clipboard && window.isSecureContext && navigator.clipboard.writeText) {
+        return navigator.clipboard.writeText(text).catch(() => fallbackExecCopy(text));
+      }
+      return Promise.resolve(fallbackExecCopy(text));
+    }
+
+    function fallbackExecCopy(text) {
+      try {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        tempInput.setAttribute("readonly", "");
+        tempInput.style.position = "fixed";
+        tempInput.style.opacity = "0";
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+      } catch (e) {
+        console.warn("Clipboard fallback failed:", e);
+      }
+    }
+
+    function triggerQrAutoDownload(qrSrc, fileName) {
+      if (!qrSrc) return;
+      try {
+        if (qrSrc.startsWith("data:image")) {
+          const byteString = atob(qrSrc.split(",")[1]);
+          const mimeString = qrSrc.split(",")[0].split(":")[1].split(";")[0];
+          const ab = new ArrayBuffer(byteString.length);
+          const ia = new Uint8Array(ab);
+          for (let i = 0; i < byteString.length; i++) {
+            ia[i] = byteString.charCodeAt(i);
+          }
+          const blob = new Blob([ab], { type: mimeString });
+          const blobUrl = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = blobUrl;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+          return;
+        }
+
+        const link = document.createElement("a");
+        link.href = qrSrc;
+        link.download = fileName;
+        link.target = "_blank";
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+      } catch (err) {
+        console.warn("QR auto-download failed:", err);
+      }
+    }
+
+    async function payWithAutoDownload(_targetApp = "any") {
+      if (currentOrderTotal <= 0) {
+        alert("Cart empty hai.");
+        return;
+      }
+
+      const cleanUpiId = String(adminSettings.upiId || "").trim();
+      const qrImg = document.getElementById("checkoutQr");
+      const qrSrc = (qrImg && qrImg.src) || adminSettings.qrImage || "payment_qr.jpg";
+      const fileName = `Rajshree-QR-${lastGeneratedTrackingId || "Order"}.jpg`;
+
+      if (cleanUpiId) {
+        await copyTextSafely(cleanUpiId);
+      }
+      triggerQrAutoDownload(qrSrc, fileName);
+
+      const upiLink = cleanUpiId
+        ? `upi://pay?pa=${encodeURIComponent(cleanUpiId)}&pn=${encodeURIComponent("Rajshree")}&cu=INR`
+        : "upi://pay";
+
+      alert(
+        `UPI ID (${cleanUpiId || "N/A"}) copy aur QR code download ho raha hai. Ab UPI app khulegi — aap QR scan ya UPI ID paste karke aaram se manual payment kar sakte hain.`
+      );
+
+      setTimeout(() => {
+        window.location.href = upiLink;
+      }, 500);
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById("checkoutModal").classList.remove("active");
+    }
+
+    function togglePaymentBox() {
+      const mode = document.getElementById("paymentMode").value;
+      const upiBox = document.getElementById("upiBox");
+      const utrField = document.getElementById("utrField");
+      const screenshotField = document.getElementById("screenshotField");
+
+      if (mode === "Cash on Delivery") {
+        upiBox.style.display = "none";
+        utrField.required = false;
+        screenshotField.required = false;
+        if (!utrField.value.trim()) {
+          utrField.value = "COD / N/A";
+        }
+      } else {
+        upiBox.style.display = "block";
+        utrField.required = true;
+        screenshotField.required = true;
+        if (utrField.value.trim() === "COD / N/A") {
+          utrField.value = "";
+        }
+      }
+    }
+
+    function copyUpiId() {
+      copyTextSafely(adminSettings.upiId).then(() => {
+        alert("UPI ID copy ho gayi hai: " + adminSettings.upiId);
+      });
+    }
+
+    function downloadQRCode() {
+      const qrImg = document.getElementById("checkoutQr");
+      const qrSrc = (qrImg && qrImg.src) || adminSettings.qrImage || "payment_qr.jpg";
+      triggerQrAutoDownload(qrSrc, `Rajshree-Payment-QR-${lastGeneratedTrackingId || "Order"}.jpg`);
+    }
+
+    document.getElementById("orderForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const btn = document.getElementById("submitOrderBtn");
+      btn.innerText = "Order Place Kiya Ja Raha Hai...";
+      btn.disabled = true;
+
+      const trackingId = document.getElementById("formTrackingId").value;
+      const custName = document.getElementById("orderCustName").value.trim();
+      const custPhone = normalizePhone(document.getElementById("orderCustPhone").value.trim());
+      const custAddress = document.getElementById("orderCustAddress").value.trim();
+      const paymentMode = document.getElementById("paymentMode").value;
+      const utrInputEl = document.getElementById("utrField");
+      if (paymentMode === "Cash on Delivery" && !utrInputEl.value.trim()) {
+        utrInputEl.value = "COD / N/A";
+      }
+      const utrVal = utrInputEl.value.trim() || "COD / N/A";
+      const totalVal = document.getElementById("formTotalAmount").value;
+
+      const formData = new FormData(this);
+
+      try {
+        const res = await fetch(this.action, {
+          method: "POST",
+          body: formData,
+          headers: { "Accept": "application/json" }
+        });
+
+        if (res.ok) {
+          const orderObj = {
+            id: trackingId,
+            customerName: custName,
+            customerPhone: custPhone,
+            deliveryAddress: custAddress,
+            paymentMode: paymentMode,
+            utr: utrVal,
+            totalAmount: totalVal,
+            items: cart.map(i => `${i.name} (${i.selectedSize})`).join(", "),
+            date: new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" }),
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+            stage: 2,
+            status: "Packed & Quality Checked",
+            currentLocation: "Bangalore Hub (Order Packed)"
+          };
+
+          await saveOrderToCloud(orderObj);
+
+          cart = [];
+          updateCartUI();
+          closeCheckoutModal();
+
+          document.getElementById("receiptName").innerText = custName;
+          document.getElementById("receiptAmount").innerText = totalVal;
+          document.getElementById("receiptUtr").innerText = utrVal;
+          document.getElementById("receiptTracking").innerText = trackingId;
+
+          document.getElementById("successModal").classList.add("active");
+        } else {
+          alert("Order details submit karne me samasya aayi. Kripya details check karein.");
+        }
+      } catch (err) {
+        alert("Network issue. Kripya internet connection check karein.");
+      } finally {
+        btn.innerText = "Confirm & Place Order";
+        btn.disabled = false;
+      }
+    });
+
+    function closeSuccessModal() {
+      document.getElementById("successModal").classList.remove("active");
+    }
+
+    function trackFromSuccess() {
+      closeSuccessModal();
+      document.getElementById("trackInput").value = lastGeneratedTrackingId;
+      openTrackModal();
+      trackOrder();
+    }
+
+    function openTrackModal() { document.getElementById("trackModal").classList.add("active"); }
+    function closeTrackModal() { document.getElementById("trackModal").classList.remove("active"); }
+
+    function openTrackModalWithCode(code) {
+      closeMyOrdersModal();
+      document.getElementById("trackInput").value = code;
+      openTrackModal();
+      trackOrder();
+    }
+
+    function updateCustomerAuthUI() {
+      const authBtn = document.getElementById("userAuthBtn");
+      const logoutBtn = document.getElementById("userLogoutBtn");
+      const countEl = document.getElementById("myOrdersCount");
+
+      if (loggedInUser && loggedInUser.phone) {
+        const firstName = (loggedInUser.name || "User").split(" ")[0];
+        authBtn.innerText = `👤 ${firstName} (${loggedInUser.phone})`;
+        logoutBtn.style.display = "inline-flex";
+        const myOrders = getOrdersForCustomerPhone(loggedInUser.phone);
+        countEl.innerText = myOrders.length;
+      } else {
+        authBtn.innerText = "👤 Login / Signup";
+        logoutBtn.style.display = "none";
+        countEl.innerText = "0";
+      }
+    }
+
+    function logoutCustomer() {
+      if (!confirm("Kya aap apne account se logout karna chahte hain? Dobara usi number se login karne par aapke orders wapas dikhenge.")) return;
+      loggedInUser = null;
+      localStorage.removeItem("rajshree_user");
+      updateCustomerAuthUI();
+      alert("Aap logout ho chuke hain.");
+    }
+
+    function renderMyOrdersModalContent() {
+      const container = document.getElementById("myOrdersListContainer");
+      const subEl = document.getElementById("myOrdersSubtitle");
+
+      if (!loggedInUser || !loggedInUser.phone) {
+        subEl.innerText = "Apne orders aur live tracking dekhne ke liye mobile number se login karein.";
+        container.innerHTML = `
+          <div style="text-align:center; padding: 24px;">
+            <p style="color:#666; margin-bottom:14px;">Aap abhi logged-in nahi hain.</p>
+            <button type="button" class="primary-btn" style="max-width:240px;" onclick="closeMyOrdersModal(); openAuthModal();">Login with Mobile Number</button>
+          </div>
+        `;
+        return;
+      }
+
+      const myOrders = getOrdersForCustomerPhone(loggedInUser.phone);
+      subEl.innerText = `Mobile Number: ${loggedInUser.phone} • Total Orders: ${myOrders.length}`;
+
+      if (myOrders.length === 0) {
+        container.innerHTML = `<p style="text-align:center; color:#888; padding:24px;">Is number (${escapeHtml(loggedInUser.phone)}) par abhi koi order nahi mila.</p>`;
+        return;
+      }
+
+      container.innerHTML = myOrders.map(o => `
+        <div class="cust-order-card">
+          <div class="cust-order-head">
+            <div>
+              <span class="cust-order-id">${escapeHtml(o.id)}</span>
+              <strong style="margin-left:8px; font-size:0.88rem;">${escapeHtml(o.date || "")}</strong>
+            </div>
+            <strong style="color:#27ae60; font-size:0.92rem;">${escapeHtml(o.totalAmount || "")}</strong>
+          </div>
+          <p style="font-size:0.82rem; color:#333; margin-bottom:4px;"><strong>🛍️ Product / Items:</strong> ${escapeHtml(o.items || "-")}</p>
+          <p style="font-size:0.78rem; color:#666;"><strong>💳 Payment:</strong> ${escapeHtml(o.paymentMode || "-")} | <strong>🏠 Address:</strong> ${escapeHtml(o.deliveryAddress || "-")}</p>
+          <div class="cust-order-loc">
+            📍 <strong>Current Location & Status:</strong> ${escapeHtml(o.currentLocation || "Bangalore Hub")} (${escapeHtml(o.status || "In Progress")})
+          </div>
+          <button type="button" class="track-mini-btn" onclick="openTrackModalWithCode('${escapeHtml(o.id)}')">📦 Track Shipment</button>
+        </div>
+      `).join("");
+    }
+
+    async function openMyOrdersModal() {
+      if (!loggedInUser || !loggedInUser.phone) {
+        renderMyOrdersModalContent();
+        document.getElementById("myOrdersModal").classList.add("active");
+        return;
+      }
+      renderMyOrdersModalContent();
+      document.getElementById("myOrdersModal").classList.add("active");
+      await fetchCustomerOrdersFromCloud(loggedInUser.phone);
+    }
+
+    function closeMyOrdersModal() {
+      document.getElementById("myOrdersModal").classList.remove("active");
+    }
+
+    function openAuthModal() {
+      document.getElementById("authStep1").style.display = "block";
+      document.getElementById("authStep2").style.display = "none";
+      document.getElementById("otpInput").value = "";
+      if (loggedInUser) {
+        document.getElementById("authName").value = loggedInUser.name || "";
+        document.getElementById("authPhone").value = loggedInUser.phone || "";
+      }
+      document.getElementById("authModal").classList.add("active");
+    }
+
+    function closeAuthModal() { document.getElementById("authModal").classList.remove("active"); }
+
+    function backToPhoneStep() {
+      activeOtpCode = null;
+      document.getElementById("authStep2").style.display = "none";
+      document.getElementById("authStep1").style.display = "block";
+    }
+
+    function generateRandomFourDigitOTP() {
+      return String(Math.floor(1000 + Math.random() * 9000));
+    }
+
+    function sendFreshOTP() {
+      const name = document.getElementById("authName").value.trim();
+      const phoneClean = normalizePhone(document.getElementById("authPhone").value.trim());
+
+      if (!name || phoneClean.length !== 10) {
+        alert("Kripya apna poora naam aur valid 10-digit mobile number dalein.");
+        return;
+      }
+
+      activeOtpCode = generateRandomFourDigitOTP();
+      activeOtpExpiresAt = Date.now() + 3 * 60 * 1000;
+      document.getElementById("otpInput").value = "";
+      document.getElementById("authStep1").style.display = "none";
+      document.getElementById("authStep2").style.display = "block";
+      document.getElementById("otpDemoHint").innerText = `Naya OTP generate hua (3 min valid): ${activeOtpCode}`;
+    }
+
+    async function verifyFreshOTP() {
+      const otp = document.getElementById("otpInput").value.trim();
+      if (!activeOtpCode || Date.now() > activeOtpExpiresAt) {
+        alert("OTP expire ho gaya hai! Kripya 'Naya OTP Bhejein' par click karein.");
+        return;
+      }
+      if (otp === activeOtpCode) {
+        activeOtpCode = null;
+        const phoneClean = normalizePhone(document.getElementById("authPhone").value.trim());
+        loggedInUser = {
+          name: document.getElementById("authName").value.trim(),
+          phone: phoneClean
+        };
+        localStorage.setItem("rajshree_user", JSON.stringify(loggedInUser));
+        updateCustomerAuthUI();
+        await fetchCustomerOrdersFromCloud(phoneClean);
+        closeAuthModal();
+
+        if (cart.length > 0) {
+          openCheckoutModal();
+        } else {
+          const userOrders = getOrdersForCustomerPhone(phoneClean);
+          if (userOrders.length > 0) {
+            openMyOrdersModal();
+          } else {
+            alert("Login safal raha! Ab aap shopping jari rakh sakte hain.");
+          }
+        }
+      } else {
+        alert("Galat OTP! Kripya sahi naya OTP dalein.");
+      }
+    }
+
+    function applyTimelineStage(stageNum) {
+      const steps = document.querySelectorAll("#trackTimelineContainer .timeline-step");
+      steps.forEach(stepEl => {
+        const s = Number(stepEl.getAttribute("data-stage"));
+        stepEl.classList.remove("completed", "active");
+        if (s < stageNum) {
+          stepEl.classList.add("completed");
+        } else if (s === stageNum) {
+          stepEl.classList.add("active");
+        }
+      });
+    }
+
+    async function trackOrder() {
+      const code = document.getElementById("trackInput").value.trim().toUpperCase();
+      const statusBox = document.getElementById("trackStatusBox");
+
+      if (!code) {
+        alert("Kripya Tracking ID dalein.");
+        return;
+      }
+
+      let found = ordersList.find(o => String(o.id || "").toUpperCase() === code);
+
+      if (!found && isFirebaseReady && db) {
+        try {
+          const docSnap = await db.collection(FIRESTORE_COLLECTIONS.ORDERS).doc(code).get();
+          if (docSnap.exists) {
+            found = { id: docSnap.id, ...docSnap.data() };
+          }
+        } catch (err) {
+          console.warn("Direct tracking lookup fallback:", err);
+        }
+      }
+
+      statusBox.style.display = "block";
+      document.getElementById("trackOrderIdDisplay").innerText = `Tracking ID: ${code}`;
+
+      if (found) {
+        const currentLoc = found.currentLocation || "Bangalore Hub (Processing)";
+        const stageNum = Number(found.stage) || 2;
+        document.getElementById("trackCurrentLocationDisplay").innerText = `${currentLoc} (${found.status || "In Progress"})`;
+        document.getElementById("trackTransitNote").innerText = `Current Location: ${currentLoc}`;
+        document.getElementById("trackItemsDisplay").innerText = `Items: ${found.items || "-"}`;
+        document.getElementById("trackEstimatedDate").innerText = `Estimated Delivery: 3 se 5 Working Days ke andar`;
+        applyTimelineStage(stageNum);
+      } else {
+        document.getElementById("trackCurrentLocationDisplay").innerText = "Bangalore Hub (Order Under Verification)";
+        document.getElementById("trackTransitNote").innerText = "Moving toward destination city";
+        document.getElementById("trackItemsDisplay").innerText = `Package Status: In Process`;
+        document.getElementById("trackEstimatedDate").innerText = `Delivery Expected: 3-5 Working Days`;
+        applyTimelineStage(2);
+      }
+    }
+
+    updateCustomerAuthUI();
+    if (loggedInUser && loggedInUser.phone) {
+      fetchCustomerOrdersFromCloud(loggedInUser.phone);
+    }
+
+    applyStorefrontSettings();
+    renderProducts(getFilteredProducts());
+    startRealtimeCloudListeners();
+  </script>
+</body>
+</html>
